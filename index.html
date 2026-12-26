@@ -473,7 +473,7 @@
     @supports (height: 100lvh) { main::before { --ph: max(82lvh, 620px); } }
   }
   @media (prefers-reduced-motion: reduce) { header, nav ul, .logo-link { transition: none !important; } }
-  .next-main[hidden], .next-none[hidden] { display: none !important; }
+  .next-main[hidden], .next-none[hidden], .socials[hidden], [data-social][hidden], .if-contact[hidden] { display: none !important; }
   @media (min-width: 1000px) { .next { min-height: 48px; } }
 </style>
 </head>
@@ -488,11 +488,12 @@
       <div class="count" id="nextCount"><b></b><span></span></div>
       <div><span class="label">Next show</span><span class="when" id="nextWhen"></span><span class="where" id="nextWhere"></span></div>
       <a class="btn big" id="nextBtn" href="#tour">Book Online</a>
-      <span class="top-socials"></span>
+      <span class="top-socials"><a data-social="facebook" target="_blank" rel="noopener" aria-label="Facebook" hidden><svg viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.3v7A10 10 0 0 0 22 12z"/></svg></a>
+      <a data-social="instagram" target="_blank" rel="noopener" aria-label="Instagram" hidden><svg viewBox="0 0 24 24"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 8.2a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4zM17.3 5.5a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zM21.9 7.1c-.1-1.6-.4-3-1.6-4.2S17.6 1.4 16 1.3C14.3 1.2 9.7 1.2 8 1.3c-1.6.1-3 .4-4.2 1.6S2.2 5.5 2.1 7.1C2 8.8 2 13.4 2.1 15.1c.1 1.6.4 3 1.6 4.2s2.6 1.5 4.2 1.6c1.7.1 6.3.1 8 0 1.6-.1 3-.4 4.2-1.6s1.5-2.6 1.6-4.2c.1-1.7.1-6.3.2-8zM19.8 17a3.3 3.3 0 0 1-1.8 1.8c-1.3.5-4.3.4-5.9.4s-4.6.1-5.9-.4A3.3 3.3 0 0 1 4.4 17c-.5-1.3-.4-4.3-.4-5.9s-.1-4.6.4-5.9A3.3 3.3 0 0 1 6.2 3.4c1.3-.5 4.3-.4 5.9-.4s4.6-.1 5.9.4a3.3 3.3 0 0 1 1.8 1.8c.5 1.3.4 4.3.4 5.9s.1 4.6-.4 5.9z"/></svg></a></span>
     </div>
-    <div class="next-none" id="nextNone" hidden><span class="when">New dates coming soon</span><span class="where">Melbourne &amp; Sydney, touring Australia-wide</span></div>
+    <div class="next-none" id="nextNone" hidden><span class="when" id="noShows">New dates coming soon</span><span class="where" id="noShowsLine">Melbourne &amp; Sydney, touring Australia-wide</span></div>
     <div class="next-more" id="nextMore"></div>
-    <div class="next-links"><a href="#tour">All tour dates</a></div>
+    <div class="next-links"><a href="#tour">All tour dates</a><a class="if-contact" href="#contact" hidden>Book the band for your event</a></div>
   </div>
 </header>
 </div>
@@ -504,12 +505,17 @@
     <li><a href="#tour">Tour</a></li>
     <li><a href="#gallery">Gallery</a></li>
     <li><a href="#reviews">Reviews</a></li>
+    <li class="if-contact" hidden><a href="#contact">Contacts</a></li>
   </ul>
 </nav>
 </div>
 
 <main>
   <div class="wrap">
+    <div class="socials" id="socials" hidden>
+      <a data-social="facebook" target="_blank" rel="noopener" aria-label="Facebook" hidden><svg viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.3v7A10 10 0 0 0 22 12z"/></svg></a>
+      <a data-social="instagram" target="_blank" rel="noopener" aria-label="Instagram" hidden><svg viewBox="0 0 24 24"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 8.2a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4zM17.3 5.5a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zM21.9 7.1c-.1-1.6-.4-3-1.6-4.2S17.6 1.4 16 1.3C14.3 1.2 9.7 1.2 8 1.3c-1.6.1-3 .4-4.2 1.6S2.2 5.5 2.1 7.1C2 8.8 2 13.4 2.1 15.1c.1 1.6.4 3 1.6 4.2s2.6 1.5 4.2 1.6c1.7.1 6.3.1 8 0 1.6-.1 3-.4 4.2-1.6s1.5-2.6 1.6-4.2c.1-1.7.1-6.3.2-8zM19.8 17a3.3 3.3 0 0 1-1.8 1.8c-1.3.5-4.3.4-5.9.4s-4.6.1-5.9-.4A3.3 3.3 0 0 1 4.4 17c-.5-1.3-.4-4.3-.4-5.9s-.1-4.6.4-5.9A3.3 3.3 0 0 1 6.2 3.4c1.3-.5 4.3-.4 5.9-.4s4.6-.1 5.9.4a3.3 3.3 0 0 1 1.8 1.8c.5 1.3.4 4.3.4 5.9s.1 4.6-.4 5.9z"/></svg></a>
+    </div>
 
     <!-- ================= HOME ================= -->
     <section class="page" id="page-home">
@@ -544,19 +550,21 @@
       </div>
       <div class="home-left">
       <div class="card bio">
-        <h3>Relive the golden era of synth, style and unstoppable 80s anthems</h3>
+        <h3 id="bioHead">Relive the golden era of synth, style and unstoppable 80s anthems</h3>
+<div id="bioText">
         <p>Step back into the decade of big choruses, lush synthesizers and infectious dancefloor rhythms with Careless Memories &ndash; Ultimate Duran Duran and &rsquo;80s New Wave. This powerhouse Melbourne and Sydney-based live act is a premier celebration of 1980s New Wave and synth-pop, delivering their flagship theatre and club show, <em>Hungry Like the 80s</em>.</p>
         <p>Featuring seasoned live musicians John (vocals), Phil (guitar), Jim (keys and synths), Garry (bass) and Joe (drums), Careless Memories recreates the unmistakable sonic textures, fashion and electric energy of the era without relying on gimmicks. From the dramatic stadium pop of Duran Duran (<em>Rio</em>, <em>Hungry Like the Wolf</em>, <em>Ordinary World</em>) to the soaring anthems of Spandau Ballet, Tears for Fears, Simple Minds and ABC, every song is crafted to capture the authentic spirit of the original recordings while turning the room into a non-stop singalong.</p>
         <p>Whether lighting up iconic live music rooms like Sydney&rsquo;s Bridge Hotel and Melbourne&rsquo;s MEMO Music Hall and Brunswick Ballroom, or headlining corporate events and theatre stages, Careless Memories &ndash; The Ultimate Duran Duran Experience brings a high-energy throwback party built for dancing, nostalgia and pure crowd connection. Dust off the neon, bring your dancing shoes, and experience the soundtrack to your youth live on stage.</p>
+</div>
       </div>
       </div>
       </div>
       <div class="home-rest">
-      <div class="card bio member">
+      <div class="card bio member" data-member="philbowley">
         <img class="polaroid" src="images/phil.jpg" width="800" height="800" alt="Phil Bowley, guitar, in a black military-style jacket and backwards cap" loading="lazy">
         <h3>Phil Bowley <span class="role">Guitar</span></h3>
       </div>
-      <div class="card bio member">
+      <div class="card bio member" data-member="jimristevski">
         <img class="polaroid" src="images/jim.jpg" width="800" height="800" alt="Jim Ristevski, keys and synths, in a black leather jacket" loading="lazy">
         <h3>Jim Ristevski <span class="role">Keys &amp; Synths</span></h3>
         <div class="bio-text">
@@ -568,7 +576,7 @@
         <p>Having spent the last decade playing with some great &rsquo;80s tribute acts all over Australia and internationally, he now brings his passion for creating the sounds, and playing them &ldquo;just like the record&rdquo;, to Careless Memories. If you can&rsquo;t tell the difference, he&rsquo;s done it right. If you can, he blames the sound guy.</p>
         </div>
       </div>
-      <div class="card bio member">
+      <div class="card bio member" data-member="garrydaglish">
         <img class="polaroid" src="images/garry-2.jpg" width="800" height="800" alt="Garry Daglish, bass, in a pink jacket" loading="lazy">
         <h3>Garry Daglish <span class="role">Bass</span></h3>
         <div class="bio-text">
@@ -579,11 +587,11 @@
         <p>&ldquo;If I wasn&rsquo;t going to be a musician, I was going to be a famous football player,&rdquo; he laughs.</p>
         </div>
       </div>
-      <div class="card bio member">
+      <div class="card bio member" data-member="joemuratore">
         <img class="polaroid" src="images/joe.jpg" width="800" height="800" alt="Joe Muratore, drums, smiling in front of a drum kit" loading="lazy">
         <h3>Joe Muratore <span class="role">Drums</span></h3>
       </div>
-      <div class="card bio member">
+      <div class="card bio member" data-member="johnkater">
         <img class="polaroid" src="images/john.webp" width="948" height="1186" alt="John Kater, vocals, in a denim jacket and pink t-shirt" loading="lazy">
         <h3>John Kater <span class="role">Vocals</span></h3>
         <div class="bio-text">
@@ -614,7 +622,7 @@
     <!-- ================= GALLERY ================= -->
     <section class="page" id="page-gallery">
       <h1 class="page-title"><span>Gallery</span></h1>
-      <p class="lead">Photos from the shows.</p>
+      <p class="lead" id="galleryLead">Photos from the shows.</p>
       <div class="grid" id="galleryGrid"></div>
       <p class="photo-credits" id="photoCredits"></p>
       <dialog class="lightbox" id="lightbox"><img alt=""><p></p><button type="button" onclick="this.closest('dialog').close()">Close</button></dialog>
@@ -623,11 +631,20 @@
     <!-- ================= REVIEWS ================= -->
     <section class="page" id="page-reviews">
       <h1 class="page-title"><span>Reviews</span></h1>
-      <p class="lead">What audiences and venues are saying.</p>
+      <p class="lead" id="reviewsLead">What audiences and venues are saying.</p>
       <div class="reviews-list"></div>
     </section>
 
 
+    <!-- ================= CONTACTS =================
+         Grey italic text marked class="todo" is a placeholder: replace it with the real details. -->
+    <section class="page" id="page-contact">
+      <h1 class="page-title"><span>Contacts</span></h1>
+      <p class="lead" id="contactLead">Book Careless Memories for your venue, festival, corporate or private event, or get in touch with the band.</p>
+      <div class="contacts">
+        <div class="card"><h3>Bookings &amp; Enquiries</h3><dl id="contactList"></dl></div>
+      </div>
+    </section>
   </div>
 </main>
 
@@ -640,17 +657,7 @@
 
 <script>
 {
-  /* ============================================================
-     SHOW DATES
-     Garry keeps the dates in a Google Sheet. Paste the sheet's
-     "Publish to web" CSV link between the quotes below, and the
-     site reads it every time someone opens the page.
-     Columns: Date | Venue | Town | Show info link | Tickets link
-     Dates as day/month/year, e.g. 15/01/2027.
-     Leave the link empty to use the dates typed below.
-     ============================================================ */
-  const SHEET_CSV_URL = "";
-
+  // Show dates built into the page. Normally blank: Garry's sheet supplies them (see GARRY'S CONTENT SHEET below)
   const TYPED_DATES = `Date,Venue,Town,Show info link,Tickets link
 `;
 
@@ -674,7 +681,9 @@
   function parseDate(str) {
     str = (str || "").trim();
     let m = str.match(/^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{2,4})$/);          // 15/01/2027
-    if (m) { let y = +m[3]; if (y < 100) y += 2000; return new Date(y, m[2]-1, +m[1]); }
+    if (m) { let y = +m[3]; if (y < 100) y += 2000; return m[2] > 12 ? null : new Date(y, m[2]-1, +m[1]); }
+    m = str.match(/(\d{1,2})(?:st|nd|rd|th)?\s+([a-z]{3})[a-z]*,?\s+(\d{4})/i);   // 15 January 2027
+    if (m) { const i = MONTHS.findIndex(x => x.slice(0,3).toLowerCase() === m[2].toLowerCase()); return i < 0 ? null : new Date(+m[3], i, +m[1]); }
     m = str.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);                         // 2027-01-15
     if (m) return new Date(+m[1], m[2]-1, +m[3]);
     return null;
@@ -747,7 +756,9 @@
     { group: "Press & Promoter Highlights", label: "Promoter endorsement", quote: "Bringing the ultimate Duran Duran experience.", by: "Yours & Owls", link: "https://www.facebook.com/yoursandowls/posts/two-weeks-out-from-the-reflex-the-australian-duran-duran-experience-a-view-to-a/818479813894733/" },
     { group: "Press & Promoter Highlights", label: "Venue endorsement", quote: "The soundtrack to your youth … a BIG mix of NEW WAVE hits.", by: "The Bridge Hotel", link: "https://www.facebook.com/thebridgehotel/videos/relive-the-soundtrack-to-your-youth-with-the-reflex-80s-new-wave-80s-new-wave-sh/1371536391600051/" }
   ];
-  {
+  let round = 0, reviews = REVIEWS, places = VENUES;
+  function drawQuotes(REVIEWS, VENUES) {
+    const mine = ++round;
     const groups = [...new Set(REVIEWS.map(r => r.group))];
     const e = v => String(v).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
     const cite = r => r.link ? `<a href="${e(r.link)}" target="_blank" rel="noopener">${e(r.by)}</a>` : e(r.by);
@@ -764,6 +775,7 @@
     let at = 0;
     figs[0].classList.add("on");
     const next = () => {
+      if (mine !== round) return;
       if (!document.hidden && !fades.matches(":hover")) {
         figs[at].classList.remove("on");
         at = (at + 1) % figs.length;
@@ -778,17 +790,18 @@
     if (VENUES.length > 1 && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
       let spot = 0;
       setInterval(() => {
-        if (document.hidden) return;
+        if (document.hidden || mine !== round) return;
         venues.children[spot].classList.remove("on");
         spot = (spot + 1) % VENUES.length;
         venues.children[spot].classList.add("on");
       }, 4500);
     }
-    document.getElementById("openerMore").addEventListener("click", () => {
+    if (mine === 1) document.getElementById("openerMore").addEventListener("click", () => {
       const bar = innerWidth >= 1000 ? 150 : 60;
       window.scrollTo({ top: document.getElementById("featureWrap").getBoundingClientRect().top + scrollY - bar - 30, behavior: "smooth" });
     });
   }
+  drawQuotes(REVIEWS, VENUES);
 
   /* ---------- Home page music ----------
      MUSIC.src empty = no music and no button. Use the band's OWN recording only.
@@ -901,7 +914,7 @@
   }
 
   /* ---------- Pages: one page shows at a time, chosen by the menu ---------- */
-  const PAGES = ["home", "tour", "gallery", "reviews"];
+  const PAGES = ["home", "tour", "gallery", "reviews", "contact"];
   function show() {
     const id = PAGES.includes(location.hash.slice(1)) ? location.hash.slice(1) : "home";
     PAGES.forEach(p => document.getElementById("page-" + p).hidden = p !== id);
@@ -951,13 +964,79 @@
 
 
 
-  if (SHEET_CSV_URL) {
-    fetch(SHEET_CSV_URL + (SHEET_CSV_URL.includes("?") ? "&" : "?") + "t=" + Date.now())
+  render(TYPED_DATES);
+
+  /* ============================================================
+     GARRY'S CONTENT SHEET
+     Dates, bios, wording, reviews, venues and contacts come from
+     one Google Sheet. Each tab is read every time the page opens.
+     A blank box, or a sheet that can't be reached, keeps the words
+     already on the page, so the site never goes empty by accident.
+     ============================================================ */
+  const TABS = {};
+  const $ = id => document.getElementById(id);
+  const rowsOf = csv => parseCSV(csv).slice(1).map(r => r.map(c => c.trim())).filter(r => r.some(Boolean));
+  // *word* = italic, **word** = bold, an empty line = new paragraph
+  const rich = t => esc(t).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>").replace(/\*(.+?)\*/g, "<em>$1</em>");
+  const paras = t => t.split(/\n\s*\n/).map(p => p.trim()).filter(Boolean).map(p => `<p>${rich(p).replace(/\n/g, "<br>")}</p>`).join("");
+  const key = s => (s || "").toLowerCase().replace(/[^a-z]/g, "");
+  const show_ = (el, on) => { if (el) el.hidden = !on; };
+  const link = u => { u = (u || "").trim(); if (/^(www\.|facebook\.com|instagram\.com)/i.test(u)) u = "https://" + u; return safeUrl(u); };
+
+  const APPLY = {
+    shows: csv => render(csv),
+    text: csv => {
+      const T = {}; rowsOf(csv).forEach(r => T[key(r[0])] = r[1] || "");
+      if (T.homeheading) $("bioHead").textContent = T.homeheading;
+      if (T.aboutthebandhomepage) $("bioText").innerHTML = paras(T.aboutthebandhomepage);
+      if (T.messagewhentherearenoshows) { $("noShows").textContent = T.messagewhentherearenoshows; $("none").textContent = T.messagewhentherearenoshows; }
+      if (T.smalllineunderthatmessage) $("noShowsLine").textContent = T.smalllineunderthatmessage;
+      if (T.galleryintro) $("galleryLead").textContent = T.galleryintro;
+      if (T.reviewsintro) $("reviewsLead").textContent = T.reviewsintro;
+      if (T.contactsintro) $("contactLead").textContent = T.contactsintro;
+    },
+    band: csv => rowsOf(csv).forEach(r => {
+      const card = document.querySelector(`[data-member="${key(r[0]).replace(/"/g, "")}"]`); if (!card) return;
+      if (r[1]) card.querySelector(".role").textContent = r[1];
+      let box = card.querySelector(".bio-text");
+      if (!box) { box = document.createElement("div"); box.className = "bio-text"; card.appendChild(box); }
+      box.innerHTML = r[2] ? paras(r[2]) : "";
+    }),
+    reviews: csv => {
+      const list = rowsOf(csv).filter(r => r[0]).map(r => ({ quote: r[0].replace(/^[“"]+|[”"]+$/g, ""), by: r[1] || "", group: r[2] || "Audience Comments", label: r[3] || "", link: safeUrl(r[4]) }));
+      if (list.length) { reviews = list; drawQuotes(reviews, places); }
+    },
+    venues: csv => {
+      const list = rowsOf(csv).filter(r => r[0]).map(r => ({ name: r[0], city: r[1] || "" }));
+      if (list.length) { places = list; drawQuotes(reviews, places); }
+    },
+    contacts: csv => {
+      const C = {}; rowsOf(csv).forEach(r => C[key(r[0])] = r[1] || "");
+      const mail = m => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m || "") ? `<a href="mailto:${esc(m)}">${esc(m)}</a>` : "";
+      const tel = p => p ? `<a href="tel:${esc(p.replace(/[^\d+]/g, ""))}">${esc(p)}</a>` : "";
+      const rows = [["Contact", esc(C.bookingcontactname || "")], ["Phone", tel(C.bookingphone)], ["Email", mail(C.bookingemail)], ["Media", mail(C.mediaemail)], ["Based in", esc(C.basedin || "")]].filter(r => r[1]);
+      const ok = !!(tel(C.bookingphone) || mail(C.bookingemail) || mail(C.mediaemail));
+      $("contactList").innerHTML = rows.map(r => `<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join("");
+      document.querySelectorAll(".if-contact").forEach(el => show_(el, ok));
+      ["facebook", "instagram"].forEach(n => document.querySelectorAll(`[data-social="${n}"]`).forEach(a => {
+        const u = link(C[n + "link"]); show_(a, u); if (u) a.href = u;
+      }));
+      show_($("socials"), link(C.facebooklink) || link(C.instagramlink));
+      if (!ok && location.hash === "#contact") location.hash = "home";
+    }
+  };
+  for (const [name, url] of Object.entries(TABS)) {
+    const box = "cm-" + name;
+    const put = csv => { try { APPLY[name](csv); return true; } catch (e) { console.warn("Sheet tab skipped:", name, e); return false; } };
+    let saved = null; try { saved = localStorage.getItem(box); } catch (e) {}
+    if (saved) put(saved);      // what this visitor saw last time, so nothing jumps while the sheet loads
+    fetch(url + (url.includes("?") ? "&" : "?") + "t=" + Date.now())
       .then(r => { if (!r.ok) throw new Error(r.status); return r.text(); })
-      .then(render)
-      .catch(() => render(TYPED_DATES));
-  } else {
-    render(TYPED_DATES);
+      .then(csv => {
+        if (/^\s*</.test(csv)) throw new Error("not a sheet");      // Google sent a web page (sharing switched off)
+        if (csv !== saved && put(csv)) try { localStorage.setItem(box, csv); } catch (e) {}
+      })
+      .catch(e => console.warn("Sheet tab not reached, keeping the page as it is:", name, e.message));
   }
 }
 </script>
