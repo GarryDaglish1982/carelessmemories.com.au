@@ -973,7 +973,7 @@
      A blank box, or a sheet that can't be reached, keeps the words
      already on the page, so the site never goes empty by accident.
      ============================================================ */
-  const TABS = {};
+  const TABS = {"shows": "https://docs.google.com/spreadsheets/d/e/2PACX-1vS7UpvsXAe7gyP7FPOC-KVoe6oP8hP_ionzW3c8D33jIWkBPm3uPsuBEhG482BMnyBJ4qwADr_Sk0_I/pub?gid=240461796&single=true&output=csv", "text": "https://docs.google.com/spreadsheets/d/e/2PACX-1vS7UpvsXAe7gyP7FPOC-KVoe6oP8hP_ionzW3c8D33jIWkBPm3uPsuBEhG482BMnyBJ4qwADr_Sk0_I/pub?gid=543198015&single=true&output=csv", "band": "https://docs.google.com/spreadsheets/d/e/2PACX-1vS7UpvsXAe7gyP7FPOC-KVoe6oP8hP_ionzW3c8D33jIWkBPm3uPsuBEhG482BMnyBJ4qwADr_Sk0_I/pub?gid=435658885&single=true&output=csv", "reviews": "https://docs.google.com/spreadsheets/d/e/2PACX-1vS7UpvsXAe7gyP7FPOC-KVoe6oP8hP_ionzW3c8D33jIWkBPm3uPsuBEhG482BMnyBJ4qwADr_Sk0_I/pub?gid=1261852733&single=true&output=csv", "venues": "https://docs.google.com/spreadsheets/d/e/2PACX-1vS7UpvsXAe7gyP7FPOC-KVoe6oP8hP_ionzW3c8D33jIWkBPm3uPsuBEhG482BMnyBJ4qwADr_Sk0_I/pub?gid=2099766243&single=true&output=csv", "contacts": "https://docs.google.com/spreadsheets/d/e/2PACX-1vS7UpvsXAe7gyP7FPOC-KVoe6oP8hP_ionzW3c8D33jIWkBPm3uPsuBEhG482BMnyBJ4qwADr_Sk0_I/pub?gid=177262292&single=true&output=csv"};
   const $ = id => document.getElementById(id);
   const rowsOf = csv => parseCSV(csv).slice(1).map(r => r.map(c => c.trim())).filter(r => r.some(Boolean));
   // *word* = italic, **word** = bold, an empty line = new paragraph
