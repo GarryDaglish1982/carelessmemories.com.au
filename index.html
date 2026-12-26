@@ -684,6 +684,13 @@
     if (m) { let y = +m[3]; if (y < 100) y += 2000; return m[2] > 12 ? null : new Date(y, m[2]-1, +m[1]); }
     m = str.match(/(\d{1,2})(?:st|nd|rd|th)?\s+([a-z]{3})[a-z]*,?\s+(\d{4})/i);   // 15 January 2027
     if (m) { const i = MONTHS.findIndex(x => x.slice(0,3).toLowerCase() === m[2].toLowerCase()); return i < 0 ? null : new Date(+m[3], i, +m[1]); }
+    const mon = str.match(/\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*/i), yr = str.match(/\b(20\d\d)\b/), dy = str.replace(/\b20\d\d\b/, "").match(/\b(\d{1,2})(?:st|nd|rd|th)?\b/i);
+    if (mon && dy && +dy[1] <= 31) {
+      const i = MONTHS.findIndex(x => x.slice(0,3).toLowerCase() === mon[1].toLowerCase()), now = new Date();
+      if (yr) return new Date(+yr[1], i, +dy[1]);
+      const d = new Date(now.getFullYear(), i, +dy[1]);                       // no year typed: the coming one
+      return now - d > 270 * 864e5 ? new Date(now.getFullYear() + 1, i, +dy[1]) : d;
+    }
     m = str.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);                         // 2027-01-15
     if (m) return new Date(+m[1], m[2]-1, +m[3]);
     return null;
