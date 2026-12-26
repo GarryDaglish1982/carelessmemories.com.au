@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Careless Memories | Ultimate Duran Duran &amp; '80s New Wave</title>
+<link rel="icon" href="images/icon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="images/icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="images/icon-phone.png">
+<meta name="description" content="Careless Memories: Ultimate Duran Duran and '80s New Wave. A live celebration of 1980s new wave and synth-pop, based in Melbourne and Sydney.">
+<meta property="og:title" content="Careless Memories">
+<meta property="og:description" content="Careless Memories: Ultimate Duran Duran and '80s New Wave. A live celebration of 1980s new wave and synth-pop, based in Melbourne and Sydney.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://carelessmemories.com.au/">
+<meta property="og:image" content="https://carelessmemories.com.au/images/share.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Roboto+Condensed:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --accent: #ec2a84;      /* logo pink */
+    --blue: #29b3e6;        /* logo blue */
+    --bg: #000;
+    --text: #f2f2f2;
+    --muted: #9a9a9a;
+    --line: #333;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--text);
+    font-family: "Roboto Condensed", Arial Narrow, Arial, sans-serif; }
+  a { color: inherit; }
+
+  /* ---------- Header: logo on the left, shows on the right ---------- */
+  .hero { position: relative; isolation: isolate; overflow: hidden; background: #000; }
+  .hero-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -1; opacity: .35; pointer-events: none; }
+  .hero .logo { mix-blend-mode: screen; }
+  @media (prefers-reduced-motion: reduce) { .hero-bg { display: none; } }
+  header { max-width: 1100px; margin: 0 auto; padding: 12px 18px; display: grid;
+    grid-template-columns: 280px minmax(0, 1fr); gap: clamp(20px, 4vw, 52px); align-items: center; }
+  .logo { width: 100%; height: auto; display: block; clip-path: inset(1.5%); }
+
+  /* Right of the logo: countdown + next show, the two shows after it, quick links */
+  .next { display: grid; gap: 16px; min-width: 0; }
+  .next-main { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 22px; align-items: center; }
+  .count { background: var(--accent); color: #fff; font-family: Oswald, sans-serif; text-transform: uppercase; text-align: center;
+    padding: 8px 26px 10px; min-width: 124px; line-height: 1; clip-path: polygon(14% 0, 100% 0, 86% 100%, 0 100%); }
+  .count b { display: block; font-size: 52px; font-weight: 700; }
+  .count span { font-size: 13px; letter-spacing: 1px; }
+  .count.word b { font-size: 24px; padding: 14px 0; }
+  .count.word span { display: none; }
+  .next .label { display: block; color: var(--blue); font-family: Oswald, sans-serif; text-transform: uppercase; letter-spacing: 1px; font-size: 14px; }
+  .next .when { display: block; font-size: clamp(22px, 2.5vw, 32px); font-family: Oswald, sans-serif; font-weight: 600; text-transform: uppercase; line-height: 1.15; margin: 2px 0 4px; }
+  .next .where { display: block; color: #ccc; font-size: 16px; text-transform: uppercase; }
+  .next-more { display: grid; grid-template-columns: 1fr 1fr; gap: 0 28px; }
+  .next-more a { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px; align-items: center; text-decoration: none;
+    border-top: 1px solid #444; padding: 10px 0; text-transform: uppercase; font-size: 14px; color: #ccc; line-height: 1.25; }
+  .next-more a:hover { color: #fff; border-top-color: var(--blue); }
+  .next-more b { font-family: Oswald, sans-serif; font-weight: 600; font-size: 18px; color: #fff; white-space: nowrap; }
+  .next-links { display: flex; flex-wrap: wrap; gap: 6px 24px; font-size: 15px; }
+  .next-links a { text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 4px; }
+  .next-links a:hover { color: var(--blue); }
+  @media (max-width: 860px) {
+    header { grid-template-columns: 220px minmax(0, 1fr); }
+    .next-main { grid-template-columns: auto minmax(0, 1fr); }
+    .next-main .btn { grid-column: 2; justify-self: start; }
+    .next-more { display: none; }
+  }
+  @media (max-width: 600px) {
+    header { grid-template-columns: 150px minmax(0, 1fr); padding: 10px 14px 12px; gap: 14px; }
+    .next { gap: 10px; }
+    .next-main { grid-template-columns: minmax(0, 1fr); gap: 8px; justify-items: start; }
+    .next-main .btn { grid-column: 1; }
+    .count { display: flex; align-items: baseline; gap: 6px; padding: 4px 18px 5px; min-width: 0; clip-path: polygon(8% 0, 100% 0, 92% 100%, 0 100%); }
+    .count b, .count.word b { font-size: 22px; padding: 0; }
+    .next .label { display: none; }
+    .next .when { font-size: 20px; margin-top: 0; }
+    .next .where { font-size: 14px; }
+    .next-links { display: none; }
+  }
+
+  /* Laptops (short, wide windows): a shorter banner, so the video below it can be bigger.
+     --top = banner + menu + small gaps; the video on Home is sized from it */
+  :root { --top: 380px; }
+  @media (min-width: 901px) {
+    :root { --top: 284px; }
+    header { grid-template-columns: 190px minmax(0, 1fr); padding: 8px 18px; }
+    .next { gap: 8px; }
+    .count { padding: 6px 24px 8px; min-width: 112px; }
+    .count b { font-size: 42px; }
+    .next .when { font-size: 28px; margin: 0 0 2px; }
+    .next-more a { padding: 7px 0; }
+  }
+
+  /* ---------- Menu bar ---------- */
+  nav { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: #0b0b0b; position: sticky; top: 0; z-index: 10; }
+  nav ul { list-style: none; margin: 0 auto; padding: 0; display: flex; justify-content: space-between; max-width: 1100px; }
+  nav a { display: block; padding: 14px 18px 12px; text-decoration: none; text-transform: uppercase;
+    font-size: 14px; letter-spacing: .5px; color: #bbb; border-bottom: 3px solid transparent; }
+  nav a:hover { color: #fff; }
+  nav a.active { color: #fff; border-bottom-color: var(--accent); }
+  .menu-btn { display: none; }
+
+  /* ---------- Page body over a moody background photo ---------- */
+  main {
+    min-height: 100vh; padding: 20px 16px 80px;
+    position: relative; isolation: isolate; background: #000;
+  }
+  /* The band's crowd artwork: one large picture that stays still while the page scrolls over it.
+     opacity sets its strength (1 = full strength). The clip-path keeps it from covering the header. */
+  main { clip-path: inset(0); }
+  main::before {
+    content: ""; position: fixed; top: 0; left: 0; width: 100%; height: 100vh; height: 100lvh; z-index: -1; pointer-events: none;
+    background: url("images/stage-art.jpg") center / cover no-repeat;
+    opacity: 1;
+  }
+  .wrap { max-width: 900px; margin: 0 auto; }
+
+  .socials { display: flex; justify-content: flex-end; gap: 12px; margin-bottom: 10px; }
+  .socials a { width: 30px; height: 30px; display: grid; place-items: center; }
+  .socials svg { width: 26px; height: 26px; fill: #fff; }
+  .socials a:hover svg { fill: var(--blue); }
+
+  /* ---------- Big tour title ---------- */
+  .tour-title { text-align: center; margin: 30px 0 50px; font-family: Oswald, sans-serif; text-transform: uppercase; }
+  .tour-title .bar { display: inline-block; padding: 4px 26px; font-size: clamp(24px, 7vw, 72px); white-space: nowrap; max-width: 100%; font-weight: 700; line-height: 1.1; }
+  .tour-title .bar.dark { background: #111; color: #fff; border: 3px solid var(--blue); }
+  .tour-title .bar.red { background: var(--accent); color: #fff; margin-top: 4px; }
+  .tour-title .small { display: block; font-size: clamp(26px, 5vw, 44px); font-weight: 700; letter-spacing: 2px; margin-top: 8px; }
+  .star { color: var(--blue); font-size: .6em; vertical-align: middle; margin: 0 .3em; }
+
+  /* ---------- Show list ---------- */
+  table { width: 100%; border-collapse: collapse; }
+  .upcoming td { background: rgba(8,8,8,.94); border: 1px solid #444; padding: 6px 10px; font-size: 14px; text-transform: uppercase; }
+  .upcoming td.date { white-space: nowrap; width: 30%; }
+  .upcoming td.venue a { text-decoration: underline; text-decoration-color: var(--blue); }
+  .upcoming td.btns { white-space: nowrap; width: 1%; text-align: right; }
+  .btn { display: inline-block; background: var(--accent); color: #fff; text-decoration: none; text-transform: none;
+    padding: 7px 14px; font-size: 14px; border: 1px solid #fff2; }
+  .btn:hover { background: #fff; color: #000; }
+  .upcoming tr + tr td { border-top: 4px solid transparent; background-clip: padding-box; }
+
+  h2 { font-family: Oswald, sans-serif; font-style: italic; font-weight: 400; font-size: 26px; margin: 50px 0 10px; }
+  .previous td { padding: 6px 4px; font-size: 13px; text-transform: uppercase; border-bottom: 1px solid #555; color: #ddd; }
+  .previous td.date { width: 40%; white-space: nowrap; }
+
+  /* VHS glitch lines laid over the picture. "screen" hides the video's black so only the lines show.
+     opacity sets the strength (1 = full). The filter drains the green so the lines are white. */
+  .bg-glitch { position: fixed; top: 0; left: 0; width: 100%; height: 100vh; height: 100lvh; object-fit: cover;
+    z-index: -1; mix-blend-mode: screen; opacity: 1; filter: grayscale(1) brightness(1.6); pointer-events: none; }
+  @media (prefers-reduced-motion: reduce) { .bg-glitch { display: none; } }
+  /* Text sitting straight on the full-strength picture gets a dark strip so it stays readable */
+  .page > h2, .home-top h2, .home-rest h2, .page .reviews-list > h3 { width: fit-content; background: #000; padding: 4px 16px 6px; }
+  .page .lead { width: fit-content; background: rgba(0,0,0,.88); padding: 10px 18px; }
+  .page-title span { background: #000; padding: 2px 16px !important; }
+  .tour-title .small, .photo-credits { width: fit-content; margin-left: auto; margin-right: auto; background: #000; padding: 4px 16px; }
+  .previous { background: rgba(0,0,0,.88); }
+  .previous td { padding-left: 12px !important; }
+  .socials { width: fit-content; margin-left: auto; background: #000; padding: 4px 8px; }
+
+  /* ---------- Pages ---------- */
+  .page[hidden] { display: none; }
+  .page-title { font-family: Oswald, sans-serif; text-transform: uppercase; font-size: clamp(32px, 6vw, 52px);
+    text-align: center; margin: 20px 0 30px; line-height: 1.05; }
+  .page-title span { border-bottom: 4px solid var(--accent); padding: 0 6px; }
+  .lead { text-align: center; color: #ddd; font-size: 17px; max-width: 620px; margin: 0 auto 30px; line-height: 1.55; }
+  .ph { border: 2px dashed #555; color: var(--muted); display: grid; place-items: center; text-align: center;
+    background: rgba(20,20,20,.92); padding: 16px; font-size: 15px; }
+  .video { aspect-ratio: 16 / 9; width: 100%; }
+  /* Feature video with the hand-painted worn frame (images/video-frame.webp) lying over its edges */
+  .feature-wrap { position: relative; width: min(100%, calc((100vw - 28px) / 1.1)); margin: 72px auto 80px; }
+  /* Computers: sized so the whole video and frame fit under the banner when the page is at the top.
+     --top is the banner + menu + small gaps (set with the banner); 1.1778 = the painted frame is that much taller than the video */
+  @media (min-width: 601px) {
+    .feature-wrap { width: clamp(380px, calc((100vh - var(--top)) / 1.1778 * 16 / 9), min(100%, calc((100vw - 48px) / 1.1))); margin: 34px auto 60px; }
+  }
+  .feature-wrap video.feature { display: block; background: #000; }
+  .feature-wrap .frame { position: absolute; left: -5%; top: -8.89%; width: 110%; height: 117.78%; max-width: none; pointer-events: none; user-select: none; }
+  .sound-on { position: absolute; right: 2.5%; bottom: 4%; transform: scale(.8); transform-origin: right bottom; z-index: 1; background: var(--accent); color: #fff; border: 0;
+    font: 600 16px Oswald, sans-serif; text-transform: uppercase; letter-spacing: .5px; padding: 9px 24px 11px; cursor: pointer; clip-path: polygon(6% 0, 100% 0, 94% 100%, 0 100%); }
+  .sound-on:focus-visible { background: #fff; color: #000; }
+  .sound-on { min-width: 168px; text-align: center; white-space: nowrap; }
+  /* Same button once the sound is on: logo blue, and it fades back while you watch */
+  .sound-on.on { background: var(--blue); opacity: .7; transition: opacity .2s; }
+  .feature-wrap:hover .sound-on.on, .feature-wrap.paused .sound-on.on, .sound-on.on:focus-visible { opacity: 1; }
+  .sound-on.on:focus-visible { background: #fff; }
+  @media (hover: none) { .sound-on.on { opacity: 1; } }
+  .feature-wrap video.feature { cursor: pointer; }
+  .feature-wrap video.feature:focus-visible { outline: 3px solid var(--blue); outline-offset: -3px; }
+  /* Volume and play/pause, side by side at the bottom left of the video */
+  .vid-ctrl { position: absolute; left: 2.5%; bottom: 4%; transform: scale(.6); transform-origin: left bottom; z-index: 1;
+    display: flex; align-items: stretch; gap: 4px; opacity: .6; transition: opacity .2s; }
+  .feature-wrap:hover .vid-ctrl, .feature-wrap.paused .vid-ctrl, .vid-ctrl:has(:focus-visible) { opacity: 1; }
+  .play-btn { width: 74px; border: 0; padding: 0; background: var(--accent); color: #fff; cursor: pointer; display: grid; place-items: center;
+    clip-path: polygon(14% 0, 100% 0, 86% 100%, 0 100%); }
+  .play-btn:focus-visible { background: #fff; color: #000; }
+  .play-btn svg { width: 30px; height: 30px; fill: currentColor; }
+  .play-btn .i-play, .paused .play-btn .i-pause { display: none; }
+  .paused .play-btn .i-play { display: block; }
+  .vol { display: flex; align-items: center; gap: 12px;
+    padding: 8px 14px 8px 6px; filter: drop-shadow(0 0 3px rgba(0,0,0,.9)) drop-shadow(0 1px 2px rgba(0,0,0,.8)); }
+  @media (hover: none) { .vid-ctrl { opacity: 1; } }
+  .vol-bars { position: relative; display: flex; align-items: flex-end; gap: 4px; height: 34px; }
+  .vol-bars i { width: 9px; background: #8a8a8a; transform: skewX(-12deg); }
+  .vol-bars i.lit { background: var(--accent); }
+  .vol-bars i.lit:nth-of-type(n+7) { background: var(--blue); }
+  .vol-bars i.lit:nth-of-type(n+10) { background: #fff; }
+  .vol-bars input { position: absolute; inset: -6px -8px; width: calc(100% + 16px); height: calc(100% + 12px); margin: 0; opacity: 0; cursor: pointer; touch-action: none; }
+  /* keyboard users only: never shows on a mouse click or tap */
+  .vol-bars:has(input:focus-visible) { outline: 2px solid var(--blue); outline-offset: 5px; }
+  .vol.no-level { display: none; }
+  /* Phones and touch screens: the side buttons do the volume, so only the play button shows on the left */
+  @media (hover: none), (max-width: 600px) { .vol { display: none !important; } }
+  @media (max-width: 600px) { .feature-wrap { margin: 48px auto 52px; } .sound-on { font-size: 14px; padding: 6px 18px 8px; bottom: 5%; right: 3.5%; }
+    .vid-ctrl { bottom: 5%; left: 3.5%; transform: scale(.75); } .play-btn { width: 62px; } .play-btn svg { width: 26px; height: 26px; } .vol { padding: 4px 12px 4px 4px; gap: 8px; } .vol-bars { height: 26px; } .vol-bars i { width: 8px; } }
+  .video b { display: block; color: #fff; font-family: Oswald, sans-serif; font-size: 22px; margin-bottom: 4px; }
+  .center { text-align: center; margin-top: 24px; }
+  .btn.big { padding: 12px 26px; font-size: 17px; }
+  .btn.blue { background: var(--blue); }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+  .card { background: rgba(8,8,8,.94); border: 1px solid #444; padding: 18px; }
+  .card h3 { font-family: Oswald, sans-serif; font-weight: 600; margin: 0 0 6px; font-size: 20px; }
+  .card p { margin: 0; color: #ccc; line-height: 1.5; }
+  .bio { padding: 24px 26px; }
+  .bio h3 { color: var(--blue); font-size: 22px; margin-bottom: 14px; line-height: 1.2; }
+  .bio p { font-size: 17px; line-height: 1.65; max-width: 68ch; }
+  .bio p + p { margin-top: 14px; }
+  .member::after { content: ""; display: block; clear: both; }
+  .polaroid { float: right; width: 260px; height: auto; margin: -6px -6px 14px 24px; transform: rotate(3deg);
+    filter: drop-shadow(0 10px 18px rgba(0,0,0,.6)); }
+  @media (max-width: 600px) { .polaroid { float: none; display: block; width: min(80%, 300px); margin: 0 auto 20px; transform: rotate(2deg); } }
+  .member + .member { margin-top: 18px; }
+  .ph-photo { position: relative; aspect-ratio: 948 / 1186; background: #f2f0ea; }
+  .ph-photo span { position: absolute; inset: 6% 7% 22%; display: grid; place-items: center; background: #2a2a2a; color: #888; text-align: center;
+    font-family: Oswald, sans-serif; text-transform: uppercase; letter-spacing: 1px; font-size: 14px; line-height: 1.4; }
+  .member .ph-photo { width: 170px; }
+  @media (max-width: 600px) { .member .ph-photo { width: min(60%, 220px); } }
+  .bio .role { display: block; margin-top: 4px; color: var(--accent); font-family: Oswald, sans-serif; font-size: 14px; letter-spacing: 1px; text-transform: uppercase; }
+  .card .ph { aspect-ratio: 1; margin-bottom: 12px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(200px, 45%), 1fr)); gap: 8px; }
+  .grid .ph { aspect-ratio: 1; padding: 8px; font-size: 13px; }
+  .grid .shot { display: block; aspect-ratio: 1; padding: 0; border: 1px solid #444; background: #000; cursor: zoom-in; overflow: hidden; }
+  .grid .shot img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .3s; }
+  .grid .shot:hover img, .grid .shot:focus-visible img { transform: scale(1.04); }
+  .lightbox { border: 0; padding: 0; background: transparent; max-width: 94vw; max-height: 94vh; }
+  .lightbox::backdrop { background: rgba(0,0,0,.88); }
+  .lightbox img { display: block; max-width: 94vw; max-height: 84vh; object-fit: contain; }
+  .lightbox p { margin: 0; padding: 8px 4px 0; color: #ccc; font-size: 13px; text-align: right; }
+  .lightbox p:empty { display: none; }
+  /* Make band photos harder to save: no dragging, no long-press menu on phones, no text-style selection */
+  .grid .shot img, .lightbox img, img.polaroid { -webkit-user-drag: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+  .lightbox img { pointer-events: none; }
+  .photo-credits { margin-top: 14px; color: #aaa; font-size: 13px; text-align: center; }
+  .lightbox button { position: absolute; top: 8px; right: 8px; background: rgba(0,0,0,.6); color: #fff; border: 1px solid #fff; font: 600 14px Oswald, sans-serif; text-transform: uppercase; padding: 6px 12px; cursor: pointer; }
+  blockquote { margin: 0; background: rgba(8,8,8,.94); border-left: 4px solid var(--blue); padding: 18px 20px; }
+  blockquote p { margin: 0 0 10px; font-size: 18px; font-style: italic; color: #eee; line-height: 1.5; }
+  .reviews-list h3 { font-family: Oswald, sans-serif; font-weight: 600; font-size: 20px; color: var(--blue); margin: 26px 0 12px; }
+  .reviews-list h3:first-child { margin-top: 0; }
+  blockquote .tag { display: block; color: var(--blue); font-size: 13px; margin-bottom: 8px; }
+  blockquote cite a { color: inherit; text-decoration-color: var(--blue); }
+  .reviews-list .cards + h3 { margin-top: 30px; }
+  blockquote cite { font-style: normal; color: var(--accent); text-transform: uppercase; font-size: 13px; }
+  form.signup { max-width: 460px; margin: 0 auto; display: grid; gap: 14px; background: rgba(8,8,8,.94);
+    border: 1px solid #444; padding: 24px; }
+  form.signup label { display: grid; gap: 6px; font-size: 14px; text-transform: uppercase; color: #ccc; }
+  form.signup input, form.signup select { font: inherit; font-size: 16px; padding: 11px 12px; background: #111;
+    color: #fff; border: 1px solid #555; min-height: 44px; }
+  form.signup input:focus, form.signup select:focus, .btn:focus-visible, nav a:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+  form.signup button { border: 0; cursor: pointer; min-height: 44px; font-family: inherit; }
+  form.signup textarea { font: inherit; font-size: 16px; padding: 11px 12px; background: #111; color: #fff;
+    border: 1px solid #555; min-height: 130px; resize: vertical; }
+  form.signup textarea:focus { outline: 2px solid var(--blue); outline-offset: 2px; }
+  form.signup .opt { text-transform: none; color: var(--muted); font-size: 12px; }
+  .contacts { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-bottom: 30px; }
+  .contacts h3 { margin: 0 0 10px; font-family: Oswald, sans-serif; text-transform: uppercase; color: var(--blue); font-size: 20px; }
+  .contacts dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 6px 12px; font-size: 15px; }
+  .contacts dt { color: var(--muted); text-transform: uppercase; font-size: 12px; padding-top: 3px; }
+  .contacts dd { margin: 0; overflow-wrap: anywhere; }
+  .contacts a { color: #fff; }
+  .todo { color: var(--muted); font-style: italic; }
+  .note { font-size: 13px; color: var(--muted); text-align: center; margin-top: 10px; }
+  .msg { text-align: center; color: var(--blue); min-height: 1.4em; margin: 0; }
+
+  /* Same slanted shape as the video buttons, with a black sticker edge like the logo. Pink = sound off, blue = sound on */
+  .sound { position: fixed; right: 16px; bottom: 16px; z-index: 20; width: 74px; height: 50px; border: 0; padding: 0; background: #000; color: #fff;
+    cursor: pointer; display: grid; place-items: center; clip-path: polygon(16% 0, 100% 0, 84% 100%, 0 100%); }
+  .sound::before { content: ""; position: absolute; inset: 4px 7px; background: var(--accent); clip-path: polygon(15% 0, 100% 0, 85% 100%, 0 100%); transition: background .15s; }
+  .sound.on::before { background: var(--blue); }
+  .sound svg { position: relative; width: 25px; height: 25px; fill: currentColor; }
+  .sound:focus-visible { color: #000; outline: none; }
+  .sound:focus-visible::before { background: #fff; }
+  /* Mouse only: on phones a tap would leave the white highlight stuck on */
+  @media (hover: hover) {
+    .sound:hover { color: #000; }
+    .sound:hover::before { background: #fff; }
+    .sound-on:hover, .sound-on.on:hover, .play-btn:hover { background: #fff; color: #000; }
+  }
+  .sound[hidden] { display: none; }
+  .sound[hidden] { display: none; }
+  .none { text-align: center; color: #ccc; font-size: 16px; }
+  footer { text-align: center; color: var(--muted); font-size: 12px; padding: 30px 16px; border-top: 1px solid var(--line); }
+
+  /* ---------- Phone layout ---------- */
+  @media (max-width: 700px) {
+    .menu-btn { display: block; width: 100%; background: none; border: 0; color: #fff; padding: 14px; font: inherit; text-transform: uppercase; letter-spacing: 1px; }
+    nav ul { display: none; flex-direction: column; }
+    nav.open ul { display: flex; }
+    nav a { text-align: center; }
+    .upcoming tr { display: block; background: rgba(8,8,8,.94); border: 1px solid #444; margin-bottom: 10px; padding: 10px; }
+    .upcoming td { display: block; border: 0 !important; background: none; padding: 3px 0; width: auto !important; text-align: left !important; }
+    .upcoming td.date { color: var(--accent); font-weight: 700; }
+    .upcoming td.btns { padding-top: 8px; }
+    .previous td { display: block; border: 0; padding: 2px 0; }
+    .previous tr { display: block; border-bottom: 1px solid #555; padding: 6px 0; }
+  }
+
+  /* ---------- Computers: big sticker logo spilling over the photo, bio left, video hard right ---------- */
+  /* Three dots under the dates: goes to the Tour page */
+  .dots { display: flex; justify-content: center; align-items: center; gap: 7px; height: 34px; margin-top: 4px; background: rgba(8,8,8,.94); border: 1px solid #444;
+    color: #fff; text-decoration: none; font: 500 15px Oswald, sans-serif; text-transform: uppercase; letter-spacing: .5px; }
+  .dots span { margin-right: 5px; }
+  .dots:hover, .dots:focus-visible { border-color: var(--blue); }
+  .dots i { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); transition: background .15s; }
+  .dots:hover i, .dots:focus-visible i { background: var(--blue); }
+  @media (max-width: 999px) { .dots { height: 44px; } }
+  .top-socials { display: none; }
+  .home-left { margin-top: 40px; }
+  @media (min-width: 1000px) {
+    :root { --logo: clamp(170px, (100vw - 900px) / 2 - 34px, 320px);   /* inner pages: fits beside the 900px text */
+      --bar: 140px;   /* banner + menu height */
+      --page: 1500px;
+      --start: calc(var(--logo) * .9453 - 212px);   /* how far below the menu the bio and video begin: just under the logo */
+      --top: calc(264px + var(--start)); }
+    .hero { overflow: visible; z-index: 11; }        /* above the menu bar, so the logo can hang over it */
+    header { position: relative; max-width: none; min-height: 92px; grid-template-columns: minmax(0, 1fr); padding: 8px calc(var(--logo) + 44px) 8px 18px; }
+    .logo-link { position: absolute; right: 14px; top: 8px; width: var(--logo); z-index: 1; }
+    .hero .logo { mix-blend-mode: normal; clip-path: none; filter: drop-shadow(0 8px 14px rgba(0,0,0,.6)); }
+    nav ul { max-width: none; padding: 0 calc(var(--logo) + 24px) 0 4px; }
+    nav a { padding-left: 10px; padding-right: 10px; }
+    .socials { display: none; }
+    .top-socials { display: flex; align-items: center; gap: 12px; }
+    .next-main { grid-template-columns: auto minmax(0, 1fr) auto auto; }
+    .top-socials svg { width: 24px; height: 24px; fill: #fff; display: block; }
+    .top-socials a:hover svg { fill: var(--blue); }
+    main { padding-top: 36px; }
+    main:has(#page-home:not([hidden])) { padding-top: 0; }
+    main:has(#page-home:not([hidden])) .wrap { max-width: var(--page); }
+    .home-top { display: grid; column-gap: 56px; align-items: start; padding-right: 30px;
+      grid-template-columns: minmax(0, 1fr) clamp(440px, calc((100vh - var(--top)) / 1.1778 * 16 / 9), 56%); }
+    .home-left { grid-column: 1; grid-row: 1; padding-top: var(--start); margin-top: 0; }
+    .home-right { grid-column: 2; grid-row: 1; }
+    /* Dates: start right under the video frame and stretch so they end level with the bottom of the bio */
+    .home-top { align-items: stretch; }
+    .home-left, .home-right { display: flex; flex-direction: column; }
+    .home-left .bio { flex: 1; }
+    .home-right .upcoming, .home-right .upcoming tbody { display: flex; flex-direction: column; flex: 1; margin: 0; width: 100%; gap: 4px; }
+    .home-right .upcoming tr { flex: 1; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.3fr) 168px; align-items: center; gap: 12px;
+      background: rgba(8,8,8,.94); border: 1px solid #444; padding: 4px 8px 4px 14px; }
+    .home-right .upcoming td { display: block; width: auto; border: 0; background: none; padding: 0; }
+    .home-right .upcoming td.date { white-space: normal; }
+    .home-right .upcoming .btn { padding: 6px 10px; }
+    .home-left .bio p { max-width: none; text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
+    .feature-wrap { width: 100%; margin: calc(5% + var(--start)) 0 calc(5% + 14px); }   /* 5% = the part of the painted frame outside the video */
+    .home-rest { max-width: 900px; margin: 0 auto; }
+  }
+  @media (min-width: 1400px) { .home-left .bio p, .member .bio-text p { font-size: 18px; line-height: 1.7; } }
+  @media (min-width: 1600px) { .home-left .bio p, .member .bio-text p { font-size: 18.5px; } }
+  @media (min-width: 1000px) and (max-width: 1199px) { .home-left .bio p, .member .bio-text p { font-size: 15.5px; line-height: 1.55; } nav a { padding-left: 9px; padding-right: 9px; } }
+
+  .home-rest { margin-top: 40px; }
+  /* Home on computers: the first view is just the video on the left, with the singer and guitarist in the background photo
+     left clear on the right. The dates are already in the banner, so the second list is hidden here (phones keep it).
+     The bio comes after a scroll. Earlier layouts are kept in the versions folder. */
+  @media (min-width: 1000px) {
+    body:has(#page-home:not([hidden])) { 
+      /* as big as fits: either beside the second guitarist or above his head, and clear of the quotes */
+      --logo: clamp(200px, min(33vw, 68vh, max((100vw - var(--p) * .885 - 14px) / .87, 41.5vh + 82px)), 640px);   /* bigger on Home; other pages need room for their text */
+      --start: 14px; --top: 274px; --v: max(380px, min(50vw, (100vh - var(--bar) - 36px) / 1.1778 * 16 / 9) * .85); }   /* .85 = video size; 1 fills the height under the banner */
+    .home-top { display: block; padding-right: 0; }
+    .home-right { display: block; }
+    .home-right .feature-wrap { width: var(--v); margin: calc(var(--v) * .06) auto; top: 0; left: 0; }
+    .home-right .upcoming, .home-right .dots { display: none; }
+    .home-left { padding-top: 60px; }
+    .home-left .bio { columns: 2; column-gap: 44px; }
+    .home-left .bio h3 { column-span: all; }
+    /* Band members: as wide as the main bio, writing in two columns, photo on the right */
+    .home-rest { max-width: none; }
+    .member { display: grid; grid-template-columns: minmax(0, 1fr) 260px; grid-template-rows: auto 1fr; column-gap: 44px; }
+    .member::after { display: none; }
+    .member h3 { grid-area: 1 / 1; }
+    .member .bio-text { grid-area: 2 / 1; columns: 2; column-gap: 44px; }
+    .member .polaroid { grid-area: 1 / 2 / 3 / 3; float: none; align-self: start; margin: 0; }
+    .member .bio-text p { max-width: none; text-align: justify; hyphens: auto; -webkit-hyphens: auto; orphans: 2; widows: 2; }
+    .home-rest { margin-top: 60px; }
+  }
+
+  /* ---------- Computers: banner and menu stay fixed at the top, and slim down once you scroll ---------- */
+  .topbar { display: contents; }
+  @media (min-width: 1000px) {
+    .topbar { display: block; position: fixed; top: 0; left: 0; right: 0; z-index: 11; }
+    nav { position: static; }
+    main { margin-top: var(--bar); }
+    header { transition: min-height .25s, padding .25s; }
+    nav ul { transition: padding .25s; }
+    .logo-link { transition: width .35s ease-out; }
+    /* Once scrolled: Home's very big logo eases down to --mini. Other pages keep their logo exactly as it is. */
+    body.slim:has(#page-home:not([hidden])) { --mini: clamp(180px, 14vw, 230px); }
+    body.slim:has(#page-home:not([hidden])) header { padding-right: calc(var(--mini) + 44px); }
+    body.slim:has(#page-home:not([hidden])) nav ul { padding-right: calc(var(--mini) + 24px); }
+    body.slim:has(#page-home:not([hidden])) .logo-link { width: var(--mini); }
+    .next-more, .next-links { display: none; }
+    .count { padding: 5px 20px 6px; min-width: 92px; }
+    .count b { font-size: 28px; }
+    .count span { font-size: 10px; }
+    .count.word b { font-size: 18px; padding: 8px 0; }
+    .next .when { font-size: 22px; }
+    .next .where { font-size: 14px; }
+    .next .label { display: none; }
+  }
+  /* Page titles would only repeat the menu, so they are hidden from view. Screen readers and search engines still get them */
+  .page-title { position: absolute; width: 1px; height: 1px; margin: 0; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  /* ---------- Home first view: photo with fading quotes. No box behind the words, only a soft shadow ---------- */
+  .opener { position: relative; display: flex; flex-direction: column; justify-content: flex-end; min-height: 56vh; min-height: 56svh; padding: 0 4px 76px; }
+  .fades { display: grid; align-items: end; }
+  .fades figure { grid-area: 1 / 1; margin: 0; opacity: 0; visibility: hidden; transition: opacity 1.2s ease, visibility 0s 1.2s; }
+  .fades figure.on { opacity: 1; visibility: visible; transition: opacity 1.2s ease; }
+  .fades p { margin: 0 0 12px; font: 600 clamp(24px, 2.7vw, 46px)/1.22 Oswald, sans-serif; color: #fff; text-wrap: balance;
+    text-shadow: 0 0 3px #000, 0 2px 5px rgba(0,0,0,.95), 0 0 22px rgba(0,0,0,.85), 0 0 44px rgba(0,0,0,.6); }
+  .fades .mid p { font-size: clamp(21px, 2.2vw, 37px); }
+  .fades .long p { font-size: clamp(18px, 1.75vw, 29px); line-height: 1.32; }
+  .fades figcaption { font: 600 clamp(14px, 1.15vw, 18px)/1.3 Oswald, sans-serif; text-transform: uppercase; letter-spacing: .04em; color: #a9e4ff;
+    text-shadow: 0 0 3px #000, 0 1px 4px #000, 0 0 16px rgba(0,0,0,.95); }
+  .more { position: absolute; left: 50%; bottom: 10px; width: 48px; height: 44px; margin-left: -24px; padding: 8px; background: none; border: 0; color: #fff; cursor: pointer; filter: drop-shadow(0 0 4px #000) drop-shadow(0 2px 6px #000); }
+  .more svg { display: block; width: 100%; height: 100%; }
+  @media (min-width: 1000px) {
+    .opener { min-height: calc(100vh - var(--bar)); justify-content: flex-end; padding: 0 0 28px 8px; }
+    /* Quotes sit bottom right, over the added neon lines, beside the second guitarist */
+    :root { --p: calc((100vh - var(--bar)) * 1.7846); }
+    .fades { position: absolute; bottom: 92px; text-align: right; right: calc(8px - max(0px, (100vw - 1560px) / 2)); width: max(23vw, min(34vw, 100vw - var(--p) * .9 - 44px)); align-items: end; }
+    .fades p { font-size: clamp(17px, 1.5vw, 29px); margin-bottom: 8px; }
+    .fades .mid p { font-size: clamp(16px, 1.45vw, 28px); }
+    .fades .long p { font-size: clamp(14px, 1.2vw, 21px); }
+    .fades figcaption { font-size: clamp(12px, 1vw, 18px); }
+  }
+  /* Squarer computer screens: the photo fills nearly the whole width, so a smaller logo with the quotes just under it */
+  @media (min-width: 1000px) and (max-aspect-ratio: 17/10) {
+    body:has(#page-home:not([hidden])) { --logo: clamp(200px, 24vw, 500px); }
+    .fades { bottom: auto; top: calc(var(--logo) * .94 - 118px); width: 35%; align-items: start; }
+  }
+  .venues { display: none; }
+  @media (min-width: 1000px) {
+    .venues { display: grid; position: absolute; left: 8px; bottom: 30px; }
+    .venues p { grid-area: 1 / 1; margin: 0; opacity: 0; visibility: hidden; transition: opacity 1.2s ease, visibility 0s 1.2s; white-space: nowrap;
+      font: 700 clamp(28px, min(3.1vw, 5.6vh), 58px)/1.08 Oswald, sans-serif; text-transform: uppercase; color: #fff;
+      text-shadow: 0 0 3px #000, 0 2px 6px rgba(0,0,0,.95), 0 0 26px rgba(0,0,0,.9), 0 0 50px rgba(0,0,0,.65); }
+    .venues p.on { opacity: 1; visibility: visible; transition: opacity 1.2s ease; }
+    .venues small, .venues span { display: block; font-size: .42em; font-weight: 600; letter-spacing: .06em; line-height: 1.4; }
+    .venues small { color: #ff8fc9; }
+    .venues span { color: #a9e4ff; }
+  }
+  @media (prefers-reduced-motion: reduce) { .fades figure, .venues p { transition: none !important; } }
+  /* Background photo moved down, so the singer's and guitarist's heads sit clear of the banner */
+  @media (max-width: 700px) and (max-height: 740px) { .opener { min-height: 49vh; min-height: 49svh; } }   /* small phones: keeps names clear of the speaker button */
+  /* Computers: the WHOLE stage photo, top to bottom under the banner, hard against the left edge and untouched.
+     stage-right.jpg = that photo plus neon lines added on its right only (made by extend-right.py). --p = width of the real photo */
+  @media (min-width: 1000px) and (min-aspect-ratio: 5/4) {
+    main::before { background: url("images/stage-right.jpg") 0 var(--bar) / calc(var(--p) * 1.6) auto no-repeat, #07020c; }
+  }
+  /* Phones: photo zoomed out so Phil and the singer both fit, and low enough that Phil's head clears the menu.
+     It is a little shorter than the screen, so its top and bottom edges fade into the dark page. --ph = photo size */
+  @media (max-width: 700px) and (orientation: portrait) {
+    main::before { --ph: max(82vh, 620px); background:
+      linear-gradient(to bottom, #050108, rgba(5,1,8,0) 9%, rgba(5,1,8,0) 84%, #050108) 0 85px / 100% var(--ph) no-repeat,
+      url("images/stage-art.jpg") 64% 85px / var(--ph) var(--ph) no-repeat, #050108; }
+    @supports (height: 100lvh) { main::before { --ph: max(82lvh, 620px); } }
+  }
+  @media (prefers-reduced-motion: reduce) { header, nav ul, .logo-link { transition: none !important; } }
+  .next-main[hidden], .next-none[hidden] { display: none !important; }
+  @media (min-width: 1000px) { .next { min-height: 48px; } }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+<div class="hero">
+<header>
+  <a class="logo-link" href="#home"><picture><source media="(min-width: 1000px)" srcset="images/logo-sticker-3.svg"><img class="logo" src="images/logo-square.svg" alt="Careless Memories - Ultimate Duran Duran &amp; 80's New Wave" width="800" height="800"></picture></a>
+  <div class="next">
+    <div class="next-main" id="nextShow" hidden>
+      <div class="count" id="nextCount"><b></b><span></span></div>
+      <div><span class="label">Next show</span><span class="when" id="nextWhen"></span><span class="where" id="nextWhere"></span></div>
+      <a class="btn big" id="nextBtn" href="#tour">Book Online</a>
+      <span class="top-socials"></span>
+    </div>
+    <div class="next-none" id="nextNone" hidden><span class="when">New dates coming soon</span><span class="where">Melbourne &amp; Sydney, touring Australia-wide</span></div>
+    <div class="next-more" id="nextMore"></div>
+    <div class="next-links"><a href="#tour">All tour dates</a></div>
+  </div>
+</header>
+</div>
+
+<nav id="nav">
+  <button class="menu-btn" onclick="document.getElementById('nav').classList.toggle('open')">Menu</button>
+  <ul>
+    <li><a href="#home">Home</a></li>
+    <li><a href="#tour">Tour</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+  </ul>
+</nav>
+</div>
+
+<main>
+  <div class="wrap">
+
+    <!-- ================= HOME ================= -->
+    <section class="page" id="page-home">
+      <!-- Computers: bio on the left, video and dates on the right. Phones: video, dates, then bio -->
+      <!-- First view: the background photo, with the quotes from REVIEWS fading in and out -->
+      <div class="opener" id="opener">
+        <div class="fades" id="fades"></div>
+        <div class="venues" id="venues"></div>
+        <button type="button" class="more" id="openerMore" aria-label="Scroll down to the video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.5 12 16.5 21 7.5" fill="none" stroke="currentColor" stroke-width="3.2"/></svg></button>
+      </div>
+      <div class="home-top">
+      <div class="home-right">
+      <!-- Sharper HEVC version first; browsers that can't play it fall back to the standard H.264 file -->
+      <div class="feature-wrap" id="featureWrap">
+      <video class="video feature" poster="images/feature-poster.jpg" muted preload="metadata" playsinline tabindex="0" role="button" aria-label="Careless Memories live on stage. Press to play or pause">
+        <source src="videos/feature-hevc.mp4" type='video/mp4; codecs="hvc1"'>
+        <source src="videos/feature.mp4" type="video/mp4">
+      </video>
+      <img class="frame" src="images/video-frame.webp" alt="" aria-hidden="true">
+      <button class="sound-on" id="featureSound" type="button">Turn sound on</button>
+      <!-- Volume: ten level bars like an 80s hi-fi, with an invisible slider on top -->
+      <div class="vid-ctrl">
+      <div class="vol off" id="featureVol">
+        <div class="vol-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+          <input type="range" id="featureLevel" min="0" max="10" step="1" value="10" aria-label="Video volume"></div>
+      </div>
+      <button type="button" class="play-btn" id="featurePlay" aria-label="Play video"><svg class="i-play" viewBox="0 0 24 24"><path d="M6 3.5v17L20.5 12z"/></svg><svg class="i-pause" viewBox="0 0 24 24"><path d="M5.5 4h4.6v16H5.5zm8.4 0h4.6v16h-4.6z"/></svg></button>
+      </div>
+      </div>
+      <table class="upcoming" id="homeShows"></table>
+      <a class="dots" href="#tour"><span>All tour dates</span><i></i><i></i><i></i></a>
+      </div>
+      <div class="home-left">
+      <div class="card bio">
+        <h3>Relive the golden era of synth, style and unstoppable 80s anthems</h3>
+        <p>Step back into the decade of big choruses, lush synthesizers and infectious dancefloor rhythms with Careless Memories &ndash; Ultimate Duran Duran and &rsquo;80s New Wave. This powerhouse Melbourne and Sydney-based live act is a premier celebration of 1980s New Wave and synth-pop, delivering their flagship theatre and club show, <em>Hungry Like the 80s</em>.</p>
+        <p>Featuring seasoned live musicians John (vocals), Phil (guitar), Jim (keys and synths), Garry (bass) and Joe (drums), Careless Memories recreates the unmistakable sonic textures, fashion and electric energy of the era without relying on gimmicks. From the dramatic stadium pop of Duran Duran (<em>Rio</em>, <em>Hungry Like the Wolf</em>, <em>Ordinary World</em>) to the soaring anthems of Spandau Ballet, Tears for Fears, Simple Minds and ABC, every song is crafted to capture the authentic spirit of the original recordings while turning the room into a non-stop singalong.</p>
+        <p>Whether lighting up iconic live music rooms like Sydney&rsquo;s Bridge Hotel and Melbourne&rsquo;s MEMO Music Hall and Brunswick Ballroom, or headlining corporate events and theatre stages, Careless Memories &ndash; The Ultimate Duran Duran Experience brings a high-energy throwback party built for dancing, nostalgia and pure crowd connection. Dust off the neon, bring your dancing shoes, and experience the soundtrack to your youth live on stage.</p>
+      </div>
+      </div>
+      </div>
+      <div class="home-rest">
+      <div class="card bio member">
+        <img class="polaroid" src="images/phil.jpg" width="800" height="800" alt="Phil Bowley, guitar, in a black military-style jacket and backwards cap" loading="lazy">
+        <h3>Phil Bowley <span class="role">Guitar</span></h3>
+      </div>
+      <div class="card bio member">
+        <img class="polaroid" src="images/jim.jpg" width="800" height="800" alt="Jim Ristevski, keys and synths, in a black leather jacket" loading="lazy">
+        <h3>Jim Ristevski <span class="role">Keys &amp; Synths</span></h3>
+        <div class="bio-text">
+        <p><strong>Still rocking the &rsquo;80s, because nobody told him it ended.</strong></p>
+        <p>Jim has been hopelessly addicted to synthesizers ever since he first dropped the needle on Van Halen&rsquo;s <em>1984</em> album. Doctors call it an obsession. Jim calls it a Tuesday.</p>
+        <p>Growing up in the &rsquo;80s, he couldn&rsquo;t escape the music, the fashion or the questionable hairstyles, so he embraced all three. Decades later, the shoulder pads are gone, but the hairspray habit and the fond memories of a mullet he&rsquo;d deny having are still going strong.</p>
+        <p>His formative years were full of school concerts, learning and honing his craft on the keys. His life then took a turn when he bought his first pair of turntables, and he spent the next few decades rocking the decks and entertaining crowds all over Melbourne.</p>
+        <p>But the call of the synths was always there, calling to him like a siren&rsquo;s song, only with more arpeggios. He had no choice but to get back into it, and he fully embraced his new motto: &ldquo;You will always remember the &rsquo;80s, as long as you&rsquo;ve got a synth in front of you and a good set list.&rdquo;</p>
+        <p>Having spent the last decade playing with some great &rsquo;80s tribute acts all over Australia and internationally, he now brings his passion for creating the sounds, and playing them &ldquo;just like the record&rdquo;, to Careless Memories. If you can&rsquo;t tell the difference, he&rsquo;s done it right. If you can, he blames the sound guy.</p>
+        </div>
+      </div>
+      <div class="card bio member">
+        <img class="polaroid" src="images/garry-2.jpg" width="800" height="800" alt="Garry Daglish, bass, in a pink jacket" loading="lazy">
+        <h3>Garry Daglish <span class="role">Bass</span></h3>
+        <div class="bio-text">
+        <p>Garry is a dreamer, always searching for pure escape, and that&rsquo;s exactly what the &rsquo;80s gave him.</p>
+        <p>Discovering the futuristic, sci-fi-inspired sounds of David Bowie, Gary Numan, Japan and Simple Minds opened a door to another dimension. &ldquo;I would lose myself in the other worlds conjured up by those atmospheric soundscapes,&rdquo; Garry recalls. &ldquo;Suddenly, my world changed. My ears were drawn to the incredible new sounds that synthesizers and new wave &lsquo;futurists&rsquo; were creating, and I desperately wanted to be a synth player.&rdquo;</p>
+        <p>He remained a closet synth player until the arrival of Duran Duran, a life-changing musical moment. Colourful, ambient, energetic and charismatic, the band was everything he loved and more: the ultimate blend of music and film, and the perfect escape. Seeing John Taylor, a bass god, in action for the very first time in 1981 made Garry want a piece of that magic, and he quickly picked up the bass. He fell in love with how the instrument felt, and even more, with how it made a crowd feel.</p>
+        <p>Having lived and performed in venues across Adelaide, Melbourne and Sydney, Garry understands firsthand what live music fans crave. While his career spans funk, disco, rock, pop and indie, the &rsquo;80s is truly where he belongs. It&rsquo;s where his journey began, and now it has come full circle.</p>
+        <p>&ldquo;If I wasn&rsquo;t going to be a musician, I was going to be a famous football player,&rdquo; he laughs.</p>
+        </div>
+      </div>
+      <div class="card bio member">
+        <img class="polaroid" src="images/joe.jpg" width="800" height="800" alt="Joe Muratore, drums, smiling in front of a drum kit" loading="lazy">
+        <h3>Joe Muratore <span class="role">Drums</span></h3>
+      </div>
+      <div class="card bio member">
+        <img class="polaroid" src="images/john.webp" width="948" height="1186" alt="John Kater, vocals, in a denim jacket and pink t-shirt" loading="lazy">
+        <h3>John Kater <span class="role">Vocals</span></h3>
+        <div class="bio-text">
+        <p>Some singers find their sound. John Kater&rsquo;s found him early: a guitar figure coming out of a record player before he&rsquo;d turned five. The record was &ldquo;I Feel Fine&rdquo;, pulled from his sisters&rsquo; crate. The Beatles opened the door. The eighties walked him through it.</p>
+        <p>He grew up between the old world and the new: Pontian and Cypriot by heritage, pop by instinct. Then the decade arrived in colour. Sunday nights belonged to <em>Countdown</em>, the family television tuned to Molly and whatever was breaking out of London that week. There was Ultravox&rsquo;s &ldquo;Vienna&rdquo;, all rain and violins. There was &ldquo;Fade to Grey&rdquo;, sung half in French. The Human League made a synthesiser sound like heartbreak. Simple Minds, Tears for Fears, Spandau Ballet and ABC&rsquo;s <em>The Lexicon of Love</em> made pop feel like cinema. And then Duran Duran sailed through the &ldquo;Rio&rdquo; clip on a yacht, and for a certain kind of boy the future was settled.</p>
+        <p>It was the decade of the 12-inch extended mix and the C90 cassette, recorded off the radio with a finger on the pause button. It was the decade of the Walkman, which made every tram ride a widescreen film. At home there was Icehouse, Pseudo Echo and INXS, proof that the new wave washed up on Australian shores too. John absorbed it all: the Linn drums and the Juno pads, the Antony Price tailoring, the sleeves designed like gallery prints. Most of all he absorbed the voices: Bowie&rsquo;s <em>Let&rsquo;s Dance</em> croon, Bryan Ferry&rsquo;s <em>Avalon</em> glide, Le Bon&rsquo;s grand romantic sweep.</p>
+        <p>The education didn&rsquo;t stop at the record player. John has shared stages with Jon English, 1927, Lee Kernaghan, Doug Parkinson and the Ted Mulry Gang, and he learned the craft beside artists who knew exactly how to hold an Australian room.</p>
+        <p>Now he steps into the spotlight he spent the eighties studying. With Careless Memories he sings <em>Rio</em>, <em>Hungry Like the Wolf</em> and <em>Ordinary World</em> the way he first heard them: synths shimmering, bass moving like a tailored jacket, every chorus pitched to the back wall. Not nostalgia, he insists, but devotion.</p>
+        <p>And if you ask where it all leads, he&rsquo;ll smile and mention an Olympic choir in Sydney, a recital hall called Angel Place, a band called The Beatle Boys. As if he&rsquo;s already seen the next twenty years. Perhaps he has. The future, it seems, has excellent taste.</p>
+        </div>
+      </div>
+      </div>
+    </section>
+
+    <!-- ================= TOUR ================= -->
+    <section class="page" id="page-tour">
+    <h1 class="page-title"><span>Tour</span></h1>
+
+    <table class="upcoming" id="upcoming"></table>
+    <p class="lead" id="none" hidden>New dates coming soon.</p>
+
+    <h2 id="prevHead">Previous Shows</h2>
+    <table class="previous" id="previous"></table>
+    </section>
+
+
+
+    <!-- ================= GALLERY ================= -->
+    <section class="page" id="page-gallery">
+      <h1 class="page-title"><span>Gallery</span></h1>
+      <p class="lead">Photos from the shows.</p>
+      <div class="grid" id="galleryGrid"></div>
+      <p class="photo-credits" id="photoCredits"></p>
+      <dialog class="lightbox" id="lightbox"><img alt=""><p></p><button type="button" onclick="this.closest('dialog').close()">Close</button></dialog>
+    </section>
+
+    <!-- ================= REVIEWS ================= -->
+    <section class="page" id="page-reviews">
+      <h1 class="page-title"><span>Reviews</span></h1>
+      <p class="lead">What audiences and venues are saying.</p>
+      <div class="reviews-list"></div>
+    </section>
+
+
+  </div>
+</main>
+
+<button class="sound" id="soundBtn" type="button" aria-label="Play music" hidden>
+  <svg id="icoOff" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.6 3 2.7-2.7-1.4-1.4-2.7 2.7-2.7-2.7-1.4 1.4 2.7 2.7-2.7 2.7 1.4 1.4 2.7-2.7 2.7 2.7 1.4-1.4z"/></svg>
+  <svg id="icoOn" viewBox="0 0 24 24" style="display:none"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>
+</button>
+
+<footer>&copy; 2026 Careless Memories. All rights reserved.</footer>
+
+<script>
+{
+  /* ============================================================
+     SHOW DATES
+     Garry keeps the dates in a Google Sheet. Paste the sheet's
+     "Publish to web" CSV link between the quotes below, and the
+     site reads it every time someone opens the page.
+     Columns: Date | Venue | Town | Show info link | Tickets link
+     Dates as day/month/year, e.g. 15/01/2027.
+     Leave the link empty to use the dates typed below.
+     ============================================================ */
+  const SHEET_CSV_URL = "";
+
+  const TYPED_DATES = `Date,Venue,Town,Show info link,Tickets link
+`;
+
+  const DAYS = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+  const MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+
+  function parseCSV(text) {
+    const rows = []; let row = [], cell = "", q = false;
+    for (let i = 0; i < text.length; i++) {
+      const c = text[i];
+      if (q) { if (c === '"' && text[i+1] === '"') { cell += '"'; i++; } else if (c === '"') q = false; else cell += c; }
+      else if (c === '"') q = true;
+      else if (c === ",") { row.push(cell); cell = ""; }
+      else if (c === "\n" || c === "\r") { if (c === "\r" && text[i+1] === "\n") i++; row.push(cell); rows.push(row); row = []; cell = ""; }
+      else cell += c;
+    }
+    if (cell !== "" || row.length) { row.push(cell); rows.push(row); }
+    return rows;
+  }
+
+  function parseDate(str) {
+    str = (str || "").trim();
+    let m = str.match(/^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{2,4})$/);          // 15/01/2027
+    if (m) { let y = +m[3]; if (y < 100) y += 2000; return new Date(y, m[2]-1, +m[1]); }
+    m = str.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);                         // 2027-01-15
+    if (m) return new Date(+m[1], m[2]-1, +m[3]);
+    return null;
+  }
+
+  const fmt = d => `${DAYS[d.getDay()]} ${d.getDate()} ${MONTHS[d.getMonth()]}, ${d.getFullYear()}`;
+  const esc = v => String(v).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const safeUrl = u => /^https?:\/\//i.test((u||"").trim()) ? u.trim() : "";
+
+  function render(csv) {
+    const rows = parseCSV(csv).slice(1).filter(r => r.some(c => c.trim()));
+    const today = new Date(); today.setHours(0,0,0,0);
+    const shows = rows.map(r => ({ date: parseDate(r[0]), venue: (r[1]||"").trim(), town: (r[2]||"").trim(),
+                                   info: safeUrl(r[3]), tix: safeUrl(r[4]) })).filter(s => s.date && s.venue);
+    const up = shows.filter(s => s.date >= today).sort((a,b) => a.date - b.date);
+    const past = shows.filter(s => s.date < today).sort((a,b) => b.date - a.date);
+    const place = s => esc(s.town ? `${s.venue} - ${s.town}` : s.venue);
+
+    document.getElementById("upcoming").innerHTML = up.map(s => `<tr>
+      <td class="date">${fmt(s.date)}</td>
+      <td class="venue">${s.info ? `<a href="${esc(s.info)}" target="_blank" rel="noopener">${place(s)}</a>` : place(s)}</td>
+      <td class="btns">${s.info ? `<a class="btn" href="${esc(s.info)}" target="_blank" rel="noopener">Show Info</a>` : ""}
+        ${s.tix ? `<a class="btn" href="${esc(s.tix)}" target="_blank" rel="noopener">Book Online</a>` : ""}</td></tr>`).join("");
+    document.getElementById("none").hidden = up.length > 0;
+    const n = up[0], box = document.getElementById("nextShow");
+    box.hidden = !n;
+    if (n) {
+      document.getElementById("nextWhen").textContent = fmt(n.date);
+      document.getElementById("nextWhere").textContent = n.town ? `${n.venue} - ${n.town}` : n.venue;
+      const b = document.getElementById("nextBtn");
+      if (n.tix) { b.href = n.tix; b.target = "_blank"; b.rel = "noopener"; b.textContent = "Book Online"; }
+      else { b.href = "#tour"; b.removeAttribute("target"); b.textContent = "See Tour Dates"; }
+      // Countdown: "Tonight", "Tomorrow", or the number of days to go
+      const days = Math.round((n.date - today) / 864e5), c = document.getElementById("nextCount");
+      c.classList.toggle("word", days < 2);
+      c.querySelector("b").textContent = days === 0 ? "Tonight" : days === 1 ? "Tomorrow" : days;
+      c.querySelector("span").textContent = days < 2 ? "" : "days to go";
+    }
+    document.getElementById("nextNone").hidden = !!n;
+    // The two shows after the next one
+    document.getElementById("nextMore").innerHTML = up.slice(1, 3).map(s =>
+      `<a href="#tour"><b>${DAYS[s.date.getDay()].slice(0,3)} ${s.date.getDate()} ${MONTHS[s.date.getMonth()].slice(0,3)}</b><span>${place(s)}</span></a>`).join("");
+    const rowsHtml = document.getElementById("upcoming").innerHTML;
+    const tmp = document.createElement("tbody"); tmp.innerHTML = rowsHtml;
+    document.getElementById("homeShows").innerHTML = [...tmp.children].slice(0, 3).map(r => r.outerHTML).join("");
+
+    document.getElementById("previous").innerHTML = past.map(s =>
+      `<tr><td class="date">${fmt(s.date)}</td><td>${place(s)}</td></tr>`).join("");
+    document.getElementById("prevHead").hidden = past.length === 0;
+  }
+
+  /* ---------- Venues: fade in and out at the bottom left of Home, on computers. Add one line per venue ---------- */
+  const VENUES = [
+    { name: "The Bridge Hotel", city: "Sydney" },
+    { name: "MEMO Music Hall", city: "Melbourne" },
+    { name: "Brunswick Ballroom", city: "Melbourne" }
+  ];
+
+  /* ---------- Reviews: shown on the Reviews page and under the bio ---------- */
+  const REVIEWS = [
+    { group: "Audience Comments", quote: "I have seen them a number of times now and they are so good. If you love Duran Duran and want a good night out, please go support them.", by: "Audience Review, Australian Lifestyle Forum" },
+    { group: "Audience Comments", quote: "Great gig boys! They sound so good—authentic sounds, great energy, and pure nostalgia from start to finish.", by: "Facebook Fan Comment" },
+    { group: "Audience Comments", quote: "Rated 100% Recommended on Facebook—massive singalongs guaranteed and the dancefloor was packed all night.", by: "Facebook Page Rating & Audience Feedback" },
+    { group: "Audience Comments", label: "Vocal & setlist praise", quote: "Another fabulous show at the Bridge! Your new singer is great – and a special thanks for playing ‘New Moon on Monday’ for me xx", by: "Katherine Wall" },
+    { group: "Audience Comments", label: "Frontman & performance praise", quote: "Fantastic night. Great new singer too. Did brilliantly", by: "Bernice Herald" },
+    { group: "Audience Comments", label: "Stage energy", quote: "Brilliant night! Great energy!", by: "Belinda Vee" },
+    { group: "Audience Comments", label: "Overall experience", quote: "Had a great night!", by: "Debbie Mitchell", link: "https://www.facebook.com/thebridgehotel/videos/the-reflex-the-australian-duran-duran-experience/1857496731443817/" },
+    { group: "Venue & Talent Buyer Perspective", quote: "Careless Memories captures the authentic style and spirit of the golden era of New Wave and pop. With non-stop hits, big choruses, and infectious rhythms, they bring the electric atmosphere of the 1980s to life and deliver a high-energy night that keeps the room dancing.", by: "Venue & Event Promoter Feature (MEMO Music Hall / The Bridge Hotel)" },
+    { group: "Press & Promoter Highlights", label: "Live crowd atmosphere", quote: "Every show you can feel the tension build – people start yelling for it, then that first note hits and the crowd goes off!", by: "Chermside Guide", link: "https://chermsideguide.com.au/stories/the-reflex-the-australian-duran-duran-experience/" },
+    { group: "Press & Promoter Highlights", label: "Promoter endorsement", quote: "Bringing the ultimate Duran Duran experience.", by: "Yours & Owls", link: "https://www.facebook.com/yoursandowls/posts/two-weeks-out-from-the-reflex-the-australian-duran-duran-experience-a-view-to-a/818479813894733/" },
+    { group: "Press & Promoter Highlights", label: "Venue endorsement", quote: "The soundtrack to your youth … a BIG mix of NEW WAVE hits.", by: "The Bridge Hotel", link: "https://www.facebook.com/thebridgehotel/videos/relive-the-soundtrack-to-your-youth-with-the-reflex-80s-new-wave-80s-new-wave-sh/1371536391600051/" }
+  ];
+  {
+    const groups = [...new Set(REVIEWS.map(r => r.group))];
+    const e = v => String(v).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+    const cite = r => r.link ? `<a href="${e(r.link)}" target="_blank" rel="noopener">${e(r.by)}</a>` : e(r.by);
+    const html = groups.map(g => `<h3>${e(g)}</h3><div class="cards">` +
+      REVIEWS.filter(r => r.group === g).map(r =>
+        `<blockquote>${r.label ? `<span class="tag">${e(r.label)}</span>` : ""}<p>“${e(r.quote)}”</p><cite>— ${cite(r)}</cite></blockquote>`).join("") +
+      `</div>`).join("");
+    document.querySelectorAll(".reviews-list").forEach(el => el.innerHTML = html);
+    // Home first view: one quote at a time, longer ones stay up longer
+    const fades = document.getElementById("fades");
+    fades.innerHTML = REVIEWS.map(r =>
+      `<figure class="${r.quote.length > 170 ? "long" : r.quote.length > 90 ? "mid" : ""}"><p>“${e(r.quote)}”</p><figcaption>${e(r.by)}</figcaption></figure>`).join("");
+    const figs = [...fades.children];
+    let at = 0;
+    figs[0].classList.add("on");
+    const next = () => {
+      if (!document.hidden && !fades.matches(":hover")) {
+        figs[at].classList.remove("on");
+        at = (at + 1) % figs.length;
+        figs[at].classList.add("on");
+      }
+      setTimeout(next, 4000 + REVIEWS[at].quote.length * 45);
+    };
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) setTimeout(next, 4000 + REVIEWS[0].quote.length * 45);
+    // Venues take turns every 4.5 seconds
+    const venues = document.getElementById("venues");
+    venues.innerHTML = VENUES.map((v, i) => `<p${i ? "" : ' class="on"'}><small>Live at</small>${e(v.name)}<span>${e(v.city)}</span></p>`).join("");
+    if (VENUES.length > 1 && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      let spot = 0;
+      setInterval(() => {
+        if (document.hidden) return;
+        venues.children[spot].classList.remove("on");
+        spot = (spot + 1) % VENUES.length;
+        venues.children[spot].classList.add("on");
+      }, 4500);
+    }
+    document.getElementById("openerMore").addEventListener("click", () => {
+      const bar = innerWidth >= 1000 ? 150 : 60;
+      window.scrollTo({ top: document.getElementById("featureWrap").getBoundingClientRect().top + scrollY - bar - 30, behavior: "smooth" });
+    });
+  }
+
+  /* ---------- Home page music ----------
+     MUSIC.src empty = no music and no button. Use the band's OWN recording only.
+     Browsers block sound until the visitor interacts, so the clip starts on
+     their first tap or click on the Home page, or from the speaker button. */
+  const MUSIC = window.MUSIC_OVERRIDE || { src: "", start: 0, end: 14.9, fade: 1.5 };
+  const START_VOLUME = .4;   // how loud the Home page music and video start: 0 = silent, 1 = full
+  const soundBtn = document.getElementById("soundBtn");
+  const feature = document.querySelector("video.feature");
+  let audio = null, playing = false, fadeTimer = null, armed = false;
+  function setIcon(on) {
+    document.getElementById("icoOn").style.display = on ? "" : "none";
+    document.getElementById("icoOff").style.display = on ? "none" : "";
+    soundBtn.classList.toggle("on", on);
+    soundBtn.setAttribute("aria-label", on ? "Stop music" : "Play music");
+  }
+  function stopMusic() {
+    if (!audio) return;
+    playing = false; clearInterval(fadeTimer); audio.pause(); setIcon(false);
+  }
+  function startMusic() {
+    if (!MUSIC.src) return;
+    feature.muted = true;   // never two sounds at once
+    if (!audio) { audio = new Audio(MUSIC.src); audio.preload = "auto"; }
+    audio.currentTime = MUSIC.start; audio.volume = 0;
+    audio.play().then(() => {
+      playing = true; setIcon(true); clearInterval(fadeTimer);
+      fadeTimer = setInterval(() => {
+        const t = audio.currentTime, len = MUSIC.fade;
+        if (t >= MUSIC.end) { stopMusic(); return; }
+        const v = Math.min(1, (t - MUSIC.start) / len, (MUSIC.end - t) / len);
+        audio.volume = Math.max(0, Math.min(1, v)) * START_VOLUME;
+      }, 50);
+    }).catch(() => { setIcon(false); });
+  }
+  if (MUSIC.src) {
+    soundBtn.hidden = false;
+    soundBtn.addEventListener("click", e => { e.stopPropagation(); armed = true; playing ? stopMusic() : startMusic(); });
+    const firstTouch = e => {
+      if (armed) return; armed = true;
+      if (e.target.closest && e.target.closest("#featureWrap")) return;   // they're using the video, so no music
+      if ((location.hash.slice(1) || "home") === "home") startMusic();
+    };
+    window.addEventListener("pointerdown", firstTouch, { once: true });
+    window.addEventListener("keydown", firstTouch, { once: true });
+    window.addEventListener("load", () => {
+      if ((location.hash.slice(1) || "home") !== "home") return;
+      if (!audio) { audio = new Audio(MUSIC.src); }
+      audio.currentTime = MUSIC.start; audio.volume = 0;
+      audio.play().then(() => { audio.pause(); armed = true; startMusic(); }).catch(() => {});
+    });
+  }
+
+  /* ---------- Feature video: starts by itself, silent, when it scrolls into view ----------
+     Silent: pauses when scrolled away. Sound on: keeps playing while the visitor scrolls the Home page,
+     and the round speaker button turns it off. Leaving the Home page always pauses it. */
+  {
+    const btn = document.getElementById("featureSound");
+    let onScreen = false, autoPausing = false, userPaused = false;
+    const autoPause = () => { if (!feature.paused) { autoPausing = true; feature.pause(); } };
+    // The speaker button shows "on" while the video has sound
+    const syncButton = () => {
+      const sounding = !feature.muted && !feature.paused;
+      if (sounding) { stopMusic(); setIcon(true); soundBtn.hidden = false; }
+      else if (!playing) { setIcon(false); soundBtn.hidden = !MUSIC.src; }
+    };
+    const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    feature.muted = true;
+    new IntersectionObserver(es => {
+      onScreen = es[es.length - 1].isIntersecting;
+      if (onScreen && !userPaused && !feature.ended && !calm) feature.play().catch(() => {});
+      else if (!onScreen && feature.muted) autoPause();
+    }, { threshold: .35 }).observe(feature);
+    feature.addEventListener("pause", () => { if (autoPausing) autoPausing = false; else if (onScreen) userPaused = true; syncButton(); });
+    feature.addEventListener("play", () => { userPaused = false; syncButton(); });
+    soundBtn.addEventListener("click", e => {
+      if (feature.muted || feature.paused) return;
+      e.stopImmediatePropagation(); feature.muted = true;      // video is sounding: this click silences it
+    }, true);
+    window.addEventListener("hashchange", () => { if ((location.hash.slice(1) || "home") !== "home") autoPause(); });
+    btn.addEventListener("click", () => {
+      if (!feature.muted) { feature.muted = true; return; }
+      feature.muted = false; if (feature.volume === 0) feature.volume = START_VOLUME; feature.play().catch(() => {}); });
+    // Tap the picture to pause or play
+    const wrap = document.getElementById("featureWrap"), vol = document.getElementById("featureVol");
+    const level = document.getElementById("featureLevel"), bars = [...vol.querySelectorAll("i")];
+    const toggle = () => { feature.paused ? feature.play().catch(() => {}) : feature.pause(); };
+    feature.addEventListener("click", toggle);
+    feature.addEventListener("keydown", e => { if (e.key === " " || e.key === "Enter") { e.preventDefault(); toggle(); } });
+    const playBtn = document.getElementById("featurePlay");
+    playBtn.addEventListener("click", toggle);
+    const showPaused = () => { wrap.classList.toggle("paused", feature.paused); playBtn.setAttribute("aria-label", feature.paused ? "Play video" : "Pause video"); };
+    ["play", "pause", "ended"].forEach(n => feature.addEventListener(n, showPaused));
+    showPaused();
+    // Volume bars
+    bars.forEach((b, i) => b.style.height = (28 + i * 8) + "%");
+    const drawLevel = () => { const n = feature.muted ? 0 : Math.round(feature.volume * 10); level.value = n; bars.forEach((b, i) => b.classList.toggle("lit", i < n)); };
+    level.addEventListener("input", () => {
+      if (+level.value === 0) { feature.muted = true; feature.volume = START_VOLUME; }   // dragged to nothing = sound off
+      else { feature.volume = level.value / 10; feature.muted = false; }
+    });
+    // iPhones only allow the side buttons to change volume, so the bars are hidden there
+    feature.volume = START_VOLUME; if (Math.abs(feature.volume - START_VOLUME) > .01) vol.classList.add("no-level");
+    drawLevel();
+    feature.addEventListener("volumechange", () => {
+      btn.classList.toggle("on", !feature.muted); btn.textContent = feature.muted ? "Turn sound on" : "Turn sound off"; drawLevel();
+      syncButton();
+      if (feature.muted && !onScreen) autoPause();
+    });
+  }
+
+  /* ---------- Pages: one page shows at a time, chosen by the menu ---------- */
+  const PAGES = ["home", "tour", "gallery", "reviews"];
+  function show() {
+    const id = PAGES.includes(location.hash.slice(1)) ? location.hash.slice(1) : "home";
+    PAGES.forEach(p => document.getElementById("page-" + p).hidden = p !== id);
+    document.querySelectorAll("nav a").forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#" + id));
+    document.getElementById("nav").classList.remove("open");
+    window.scrollTo(0, 0);
+  }
+  window.addEventListener("hashchange", show);
+  // Slim banner once the page is scrolled (computers only, see .slim in the styles)
+  const slim = () => document.body.classList.toggle("slim", scrollY > 40);
+  window.addEventListener("scroll", slim, { passive: true });
+  slim();
+  show();
+
+  // Gallery photos: add new ones to this list (thumb = small tile, full = large view)
+  const GALLERY = [
+    { thumb: "images/gallery/live-01-thumb.jpg", full: "images/gallery/live-01.jpg", alt: "Careless Memories live on stage under purple lights: singer at the front, bass and drums behind" },
+    { thumb: "images/gallery/live-02-thumb.jpg", full: "images/gallery/live-02.jpg", credit: "Nicky Carrall Photography", alt: "The full band on a big stage under gold lights and a mirror ball, the singer in a white suit, the crowd's hands in the air" },
+    { thumb: "images/gallery/live-04-thumb.jpg", full: "images/gallery/live-04.jpg", credit: "Nicky Carrall Photography", alt: "John laughing into the microphone beside the guitarist in a backwards cap, lit in deep blue and purple" },
+    { thumb: "images/gallery/live-05-thumb.jpg", full: "images/gallery/live-05.jpg", alt: "John singing with his fist raised in front of a giant Careless Memories logo, in pink and blue light" },
+    { thumb: "images/gallery/live-06-thumb.jpg", full: "images/gallery/live-06.jpg", credit: "Nicky Carrall Photography", alt: "Phil playing a red electric guitar in a military-style jacket and backwards cap" },
+    { thumb: "images/gallery/live-07-thumb.jpg", full: "images/gallery/live-07.jpg", alt: "Garry playing bass in front of a big video screen, green stage light above him and a fan's fist in the air" },
+    { thumb: "images/gallery/live-08-thumb.jpg", full: "images/gallery/live-08.jpg", alt: "John singing in a white jacket in front of a pink video screen, with the drummer behind him and the crowd in front" },
+    { thumb: "images/gallery/live-09-thumb.jpg", full: "images/gallery/live-09.jpg", credit: "Nicky Carrall Photography", alt: "Joe smiling behind a white drum kit, lit by green and white neon tubes" },
+    { thumb: "images/gallery/live-10-thumb.jpg", full: "images/gallery/live-10.jpg", alt: "Garry singing and playing bass in red and gold light, with the crowd up close" },
+  ];
+  const gallerySpaces = 0;
+  document.getElementById("galleryGrid").innerHTML =
+    GALLERY.map((g, i) => `<button class="shot" type="button" data-i="${i}" aria-label="Enlarge photo: ${g.alt}"><img src="${g.thumb}" alt="${g.alt}" loading="lazy"></button>`).join("") +
+    Array.from({length: gallerySpaces}, (_, i) => `<div class="ph">Photo ${GALLERY.length + i + 1}</div>`).join("");
+  // Photographer credit line under the gallery, built from the credits in the list above
+  const photographers = [...new Set(GALLERY.map(g => g.credit).filter(Boolean))];
+  document.getElementById("photoCredits").textContent = photographers.length ? "Photography: " + photographers.join(", ") : "";
+  // Block the right-click / long-press "Save image" menu and dragging on band photos
+  const PROTECTED = ".grid .shot, .lightbox, img.polaroid";
+  document.addEventListener("contextmenu", e => { if (e.target.closest(PROTECTED)) e.preventDefault(); });
+  document.addEventListener("dragstart", e => { if (e.target.closest(PROTECTED)) e.preventDefault(); });
+  const lightbox = document.getElementById("lightbox");
+  document.getElementById("galleryGrid").addEventListener("click", e => {
+    const b = e.target.closest(".shot"); if (!b) return;
+    const g = GALLERY[b.dataset.i], img = lightbox.querySelector("img");
+    img.src = g.full; img.alt = g.alt;
+    lightbox.querySelector("p").textContent = g.credit ? "Photo: " + g.credit : "";
+    lightbox.showModal();
+  });
+  lightbox.addEventListener("click", e => { if (e.target === lightbox) lightbox.close(); });
+
+
+
+  if (SHEET_CSV_URL) {
+    fetch(SHEET_CSV_URL + (SHEET_CSV_URL.includes("?") ? "&" : "?") + "t=" + Date.now())
+      .then(r => { if (!r.ok) throw new Error(r.status); return r.text(); })
+      .then(render)
+      .catch(() => render(TYPED_DATES));
+  } else {
+    render(TYPED_DATES);
+  }
+}
+</script>
+</body>
+</html>
