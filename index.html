@@ -1107,12 +1107,26 @@
     { thumb: "images/gallery/live-10-thumb.jpg", full: "images/gallery/live-10.jpg", alt: "Garry singing and playing bass in red and gold light, with the crowd up close" },
   ];
   const gallerySpaces = 0;
-  document.getElementById("galleryGrid").innerHTML =
-    GALLERY.map((g, i) => `<button class="shot" type="button" data-i="${i}" aria-label="Enlarge photo: ${g.alt}"><img src="${g.thumb}" alt="${g.alt}" loading="lazy"></button>`).join("") +
-    Array.from({length: gallerySpaces}, (_, i) => `<div class="ph">Photo ${GALLERY.length + i + 1}</div>`).join("");
-  // Photographer credit line under the gallery, built from the credits in the list above
-  const photographers = [...new Set(GALLERY.map(g => g.credit).filter(Boolean))];
-  document.getElementById("photoCredits").textContent = photographers.length ? "Photography: " + photographers.join(", ") : "";
+  let shots = GALLERY;      // what the page shows: photos from the sheet first, then the ones above
+  function drawGallery(extra) {
+    shots = extra.concat(GALLERY);
+    document.getElementById("galleryGrid").innerHTML =
+      shots.map((g, i) => `<button class="shot" type="button" data-i="${i}" aria-label="Enlarge photo: ${esc(g.alt)}"><img src="${esc(g.thumb)}" alt="${esc(g.alt)}" loading="lazy" referrerpolicy="no-referrer"></button>`).join("") +
+      Array.from({length: gallerySpaces}, (_, i) => `<div class="ph">Photo ${shots.length + i + 1}</div>`).join("");
+    credits();
+  }
+  // Photographer credit line under the gallery, built from the credits of the photos on show
+  function credits() {
+    const names = [...new Set(shots.filter(g => !g.gone).map(g => g.credit).filter(Boolean))];
+    document.getElementById("photoCredits").textContent = names.length ? "Photography: " + names.join(", ") : "";
+  }
+  // A photo that won't load: try its second address, then leave it out
+  document.getElementById("galleryGrid").addEventListener("error", e => {
+    const b = e.target.closest(".shot"), g = b && shots[b.dataset.i]; if (!g) return;
+    if (g.thumb2 && !g.tried) { g.tried = true; g.full = g.full2; e.target.src = g.thumb2; }
+    else { g.gone = true; b.remove(); credits(); }
+  }, true);
+  drawGallery([]);
   // Block the right-click / long-press "Save image" menu and dragging on band photos
   const PROTECTED = ".grid .shot, .lightbox, img.polaroid";
   document.addEventListener("contextmenu", e => { if (e.target.closest(PROTECTED)) e.preventDefault(); });
@@ -1120,9 +1134,9 @@
   const lightbox = document.getElementById("lightbox");
   document.getElementById("galleryGrid").addEventListener("click", e => {
     const b = e.target.closest(".shot"); if (!b) return;
-    const g = GALLERY[b.dataset.i], img = lightbox.querySelector("img");
-    img.src = g.full; img.alt = g.alt;
-    lightbox.querySelector("p").textContent = g.credit ? "Photo: " + g.credit : "";
+    const g = shots[b.dataset.i], img = lightbox.querySelector("img");
+    img.removeAttribute("src"); img.referrerPolicy = "no-referrer"; img.src = g.full; img.alt = g.alt;
+    lightbox.querySelector("p").textContent = [g.caption, g.credit && "Photo: " + g.credit].filter(Boolean).join("  |  ");
     lightbox.showModal();
   });
   lightbox.addEventListener("click", e => { if (e.target === lightbox) lightbox.close(); });
@@ -1224,6 +1238,19 @@
     venues: csv => {
       const list = rowsOf(csv).filter(r => r[0]).map(r => ({ name: r[0], city: r[1] || "" }));
       if (list.length) { places = list; drawQuotes(reviews, places); }
+    },
+    // Photo link | Caption | Photographer. Google Drive "anyone with the link" photos, or a direct link to a picture
+    photos: csv => {
+      const seen = new Set();
+      drawGallery(rowsOf(csv).map(r => {
+        const u = r[0] || "", base = { caption: r[1] || "", credit: r[2] || "", alt: r[1] || "Careless Memories live" };
+        const id = /^(https?:\/\/)?(drive|docs)\.google\.com\//i.test(u) && (u.match(/\/file\/(?:u\/\d+\/)?d\/([\w-]{20,})/) || u.match(/[?&]id=([\w-]{20,})/) || [])[1];
+        const direct = !id && /^https:\/\/[^\s]+\.(jpe?g|png|webp)(\?[^\s]*)?$/i.test(u) && u;
+        const me = id || direct; if (!me || seen.has(me)) return null; seen.add(me);
+        if (direct) return { ...base, thumb: direct, full: direct };
+        const a = n => `https://lh3.googleusercontent.com/d/${id}=w${n}`, b = n => `https://drive.google.com/thumbnail?id=${id}&sz=w${n}`;
+        return { ...base, thumb: a(600), full: a(1600), thumb2: b(600), full2: b(1600) };
+      }).filter(Boolean));
     },
     contacts: csv => {
       const C = {}; rowsOf(csv).forEach(r => C[key(r[0])] = r[1] || "");
