@@ -589,6 +589,23 @@
   @media (min-width: 1000px) { .popup { left: calc((100% - var(--logo) - 14px) / 2); width: min(720px, 100% - var(--logo) - 62px); } }
   @media (max-width: 999px) { body:has(.popup:not([hidden])) :is(.socials, .fades) { visibility: hidden; } body:has(.popup:not([hidden])) .fades figure { visibility: hidden; } }
   @media (max-width: 600px) { .popup { padding: 22px 20px 16px; } .popup h2 { font-size: 32px; margin-right: 46px; } .popup p { font-size: 22px; } .pop-x { top: 6px; right: 6px; width: 56px; height: 56px; padding: 14px; } .pop-row { flex-direction: column; } .pop-row input { font-size: 22px; } .pop-row button { font-size: 23px; } .popup .msg { font-size: 20px; } .popup .thanks { font-size: 24px; } .popup .fine { font-size: 15px; } }
+  /* Gallery videos: a play badge on the small picture, then the Home page's painted frame and buttons at full size */
+  .grid .shot { position: relative; }
+  .grid .shot.vid::before { content: ""; position: absolute; z-index: 1; left: 50%; top: 50%; width: 74px; height: 46px; transform: translate(-50%, -50%); background: var(--accent); clip-path: polygon(14% 0, 100% 0, 86% 100%, 0 100%); transition: background .15s; }
+  .grid .shot.vid::after { content: ""; position: absolute; z-index: 2; left: 50%; top: 50%; transform: translate(-40%, -50%); border: 11px solid transparent; border-left: 18px solid #fff; border-right: 0; }
+  .grid .shot.vid:hover::before, .grid .shot.vid:focus-visible::before { background: var(--blue); }
+  .vbox { overflow: visible; max-width: none; max-height: none; }
+  .vbox .feature-wrap { width: min(86vw, calc((100vh - 130px) / 1.1778 * 16 / 9)); margin: 0; }
+  .vbox iframe { display: block; border: 0; background: #000; }
+  .vbox .drive .sound-on, .vbox .drive .vid-ctrl { display: none; }
+  .vbox video.feature { object-fit: contain; }
+  .vbox p { position: absolute; left: 0; right: 0; top: calc(100% + 9% * 9 / 16 + 6px); text-align: center; font-size: 15px; }
+  .lightbox.vbox button.close { top: auto; bottom: calc(100% + 5.5% + 4px); right: 0; }
+  .lightbox.vbox .sound-on, .lightbox.vbox .play-btn { top: auto; border: 0; }
+  .lightbox.vbox .play-btn { position: static; padding: 0; background: var(--accent); }
+  .lightbox.vbox .sound-on { right: 2.5%; background: var(--accent); font-size: 16px; padding: 9px 24px 11px; }
+  .lightbox.vbox .sound-on.on { background: var(--blue); }
+
   /* Banner: the date and venue open the Tour page */
   .next-main .go { color: #fff; text-decoration: none; transition: background .15s, color .15s; }
   .next-main a.go:not(.count) { display: block; min-width: 0; justify-self: start; }
@@ -763,6 +780,14 @@
       <div class="grid" id="galleryGrid"></div>
       <p class="photo-credits" id="photoCredits"></p>
       <dialog class="lightbox" id="lightbox"><img alt=""><p></p><button type="button" onclick="this.closest('dialog').close()">Close</button></dialog>
+      <dialog class="lightbox vbox" id="videobox" aria-label="Video">
+        <div class="feature-wrap"><div id="videoSpot"></div>
+          <img class="frame" src="images/video-frame.webp" alt="" aria-hidden="true">
+          <button class="sound-on on" type="button">Turn sound off</button>
+          <div class="vid-ctrl"><div class="vol"><div class="vol-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><input type="range" min="0" max="10" step="1" value="4" aria-label="Video volume"></div></div>
+          <button type="button" class="play-btn" aria-label="Pause video"><svg class="i-play" viewBox="0 0 24 24"><path d="M6 3.5v17L20.5 12z"/></svg><svg class="i-pause" viewBox="0 0 24 24"><path d="M5.5 4h4.6v16H5.5zm8.4 0h4.6v16h-4.6z"/></svg></button></div>
+        </div><p></p><button class="close" type="button" onclick="this.closest('dialog').close()">Close</button>
+      </dialog>
     </section>
 
     <!-- ================= REVIEWS ================= -->
@@ -1111,7 +1136,7 @@
   function drawGallery(extra) {
     shots = extra.concat(GALLERY);
     document.getElementById("galleryGrid").innerHTML =
-      shots.map((g, i) => `<button class="shot" type="button" data-i="${i}" aria-label="Enlarge photo: ${esc(g.alt)}"><img src="${esc(g.thumb)}" alt="${esc(g.alt)}" loading="lazy" referrerpolicy="no-referrer"></button>`).join("") +
+      shots.map((g, i) => `<button class="shot${g.video || g.drive ? " vid" : ""}" type="button" data-i="${i}" aria-label="${g.video || g.drive ? "Play video" : "Enlarge photo"}: ${esc(g.alt)}"><img src="${esc(g.thumb)}" alt="${esc(g.alt)}" loading="lazy" referrerpolicy="no-referrer"></button>`).join("") +
       Array.from({length: gallerySpaces}, (_, i) => `<div class="ph">Photo ${shots.length + i + 1}</div>`).join("");
     credits();
   }
@@ -1128,18 +1153,52 @@
   }, true);
   drawGallery([]);
   // Block the right-click / long-press "Save image" menu and dragging on band photos
-  const PROTECTED = ".grid .shot, .lightbox, img.polaroid";
+  const PROTECTED = ".grid .shot, .lightbox, #videobox, img.polaroid";
   document.addEventListener("contextmenu", e => { if (e.target.closest(PROTECTED)) e.preventDefault(); });
   document.addEventListener("dragstart", e => { if (e.target.closest(PROTECTED)) e.preventDefault(); });
   const lightbox = document.getElementById("lightbox");
   document.getElementById("galleryGrid").addEventListener("click", e => {
     const b = e.target.closest(".shot"); if (!b) return;
-    const g = shots[b.dataset.i], img = lightbox.querySelector("img");
+    const g = shots[b.dataset.i]; if (g.video || g.drive) return openVideo(g);
+    const img = lightbox.querySelector("img");
     img.removeAttribute("src"); img.referrerPolicy = "no-referrer"; img.src = g.full; img.alt = g.alt;
     lightbox.querySelector("p").textContent = [g.caption, g.credit && "Photo: " + g.credit].filter(Boolean).join("  |  ");
     lightbox.showModal();
   });
   lightbox.addEventListener("click", e => { if (e.target === lightbox) lightbox.close(); });
+
+  /* ---------- Gallery videos ----------
+     video: a file in the videos folder of this site plays with the same buttons as the Home page video.
+     drive: a Google Drive video. Google only allows its own player, so that goes inside the same frame. */
+  const videobox = document.getElementById("videobox"), vspot = document.getElementById("videoSpot");
+  function openVideo(g) {
+    const wrap = videobox.querySelector(".feature-wrap"), $v = s => videobox.querySelector(s);
+    stopMusic(); feature.pause();
+    wrap.classList.toggle("drive", !g.video); wrap.classList.remove("paused");
+    videobox.querySelector("p").textContent = [g.caption, g.credit && "Video: " + g.credit].filter(Boolean).join("  |  ");
+    vspot.innerHTML = g.video ? `<video class="video feature" playsinline tabindex="0" role="button" aria-label="${esc(g.alt)}. Press to play or pause"></video>`
+      : `<iframe class="video" title="${esc(g.alt)}" allow="autoplay; fullscreen" allowfullscreen></iframe>`;
+    videobox.showModal();
+    if (!g.video) { vspot.firstChild.src = `https://drive.google.com/file/d/${g.drive}/preview`; return; }
+    const v = vspot.firstChild, sound = $v(".sound-on"), play = $v(".play-btn"), level = $v("input"), bars = [...videobox.querySelectorAll(".vol-bars i")];
+    const toggle = () => { v.paused ? v.play().catch(() => {}) : v.pause(); };
+    const draw = () => {
+      const n = v.muted ? 0 : Math.round(v.volume * 10); level.value = n; bars.forEach((b, i) => { b.style.height = (28 + i * 8) + "%"; b.classList.toggle("lit", i < n); });
+      sound.classList.toggle("on", !v.muted); sound.textContent = v.muted ? "Turn sound on" : "Turn sound off";
+      wrap.classList.toggle("paused", v.paused); play.setAttribute("aria-label", v.paused ? "Play video" : "Pause video");
+    };
+    v.poster = g.full || g.thumb; v.src = g.video; v.volume = START_VOLUME;
+    $v(".vol").classList.toggle("no-level", Math.abs(v.volume - START_VOLUME) > .01);      // iPhones: side buttons only
+    ["play", "pause", "ended", "volumechange"].forEach(n => v.addEventListener(n, draw));
+    v.onclick = play.onclick = toggle;
+    v.onkeydown = e => { if (e.key === " " || e.key === "Enter") { e.preventDefault(); toggle(); } };
+    sound.onclick = () => { v.muted = !v.muted; if (!v.muted) { if (!v.volume) v.volume = START_VOLUME; v.play().catch(() => {}); } };
+    level.oninput = () => { if (+level.value === 0) { v.muted = true; v.volume = START_VOLUME; } else { v.volume = level.value / 10; v.muted = false; } };
+    draw(); v.play().catch(draw); v.focus();
+  }
+  videobox.addEventListener("close", () => { const v = vspot.querySelector("video"); if (v) { v.pause(); v.removeAttribute("src"); v.load(); } vspot.innerHTML = ""; });
+  videobox.addEventListener("click", e => { if (e.target === videobox) videobox.close(); });
+  window.addEventListener("hashchange", () => { if (videobox.open) videobox.close(); });
 
   // Sign Up: sends the address straight to the band's Mailchimp list and shows the answer on the page
   const memo = (k, v) => { try { return v === undefined ? localStorage.getItem(k) : localStorage.setItem(k, v); } catch (e) { return null; } };
@@ -1239,7 +1298,7 @@
       const list = rowsOf(csv).filter(r => r[0]).map(r => ({ name: r[0], city: r[1] || "" }));
       if (list.length) { places = list; drawQuotes(reviews, places); }
     },
-    // Photo link | Caption | Photographer. Google Drive "anyone with the link" photos, or a direct link to a picture
+    // Photo link | Caption | Photographer | Video? (yes for a Drive video). Google Drive "anyone with the link" photos, or a direct link to a picture
     photos: csv => {
       const seen = new Set();
       drawGallery(rowsOf(csv).map(r => {
@@ -1249,6 +1308,7 @@
         const me = id || direct; if (!me || seen.has(me)) return null; seen.add(me);
         if (direct) return { ...base, thumb: direct, full: direct };
         const a = n => `https://lh3.googleusercontent.com/d/${id}=w${n}`, b = n => `https://drive.google.com/thumbnail?id=${id}&sz=w${n}`;
+        if (/^(y|yes|video|true|x)$/i.test(r[3] || "")) base.drive = id;
         return { ...base, thumb: a(600), full: a(1600), thumb2: b(600), full2: b(1600) };
       }).filter(Boolean));
     },
