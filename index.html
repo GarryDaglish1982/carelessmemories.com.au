@@ -554,6 +554,17 @@
     #page-tour .upcoming td.btns { padding-bottom: 5px; }
     #page-tour .previous td.venue strong { font-size: 17px; }
   }
+  /* Sign Up page */
+  #signupForm { font-family: Oswald, sans-serif; max-width: 520px; border-bottom: 3px solid var(--blue); text-shadow: 0 0 2px #000, 0 1px 3px #000; }
+  #signupForm h2 { margin: 0; font: 600 28px/1.15 Oswald, sans-serif; text-transform: uppercase; color: var(--blue); }
+  #signupForm label { font-size: 16px; letter-spacing: .5px; color: #fff; }
+  #signupForm input { font-size: 19px; }
+  #signupForm button { font: 600 18px/1 Oswald, sans-serif; text-transform: uppercase; justify-self: start; padding: 13px 38px 14px; clip-path: polygon(8% 0, 100% 0, 92% 100%, 0 100%); }
+  #signupForm button:disabled { opacity: .6; cursor: default; }
+  #signupForm .msg { margin: 0; min-height: 1.4em; font-size: 18px; color: #fff; } #signupForm .msg.ok { color: #8fdcfa; } #signupForm .msg.bad { color: #ff9fcf; }
+  #signupForm .fine { margin: 0; font-size: 15px; line-height: 1.45; color: #ddd; }
+  .trap { position: absolute; left: -5000px; }
+  @media (min-width: 1000px) { body.inner #signupForm { margin-left: 0; } #page-signup .lead { margin-left: 0; } }
   .next-main[hidden], .next-none[hidden], .socials[hidden], [data-social][hidden], .if-contact[hidden] { display: none !important; }
   @media (min-width: 1000px) { .next { min-height: 48px; } }
 </style>
@@ -574,7 +585,7 @@
     </div>
     <div class="next-none" id="nextNone" hidden><span class="when" id="noShows">New dates coming soon</span><span class="where" id="noShowsLine">Melbourne &amp; Sydney, touring Australia-wide</span></div>
     <div class="next-more" id="nextMore"></div>
-    <div class="next-links"><a href="#tour">All tour dates</a><a class="if-contact" href="#contact" hidden>Book the band for your event</a></div>
+    <div class="next-links"><a href="#tour">All tour dates</a><a class="if-contact" href="#contact" hidden>Book the band for your event</a><a href="#signup">Join the mailing list</a></div>
   </div>
 </header>
 </div>
@@ -587,6 +598,7 @@
     <li><a href="#gallery">Gallery</a></li>
     <li><a href="#reviews">Reviews</a></li>
     <li class="if-contact" hidden><a href="#contact">Contacts</a></li>
+    <li><a href="#signup">Sign Up</a></li>
   </ul>
 </nav>
 </div>
@@ -699,6 +711,20 @@
     </section>
 
 
+    <!-- ================= SIGN UP ================= -->
+    <section class="page" id="page-signup">
+      <h1 class="page-title"><span>Sign Up</span></h1>
+      <p class="lead">Join the mailing list and be first to hear about new shows near you.</p>
+      <form class="signup" id="signupForm" action="https://carelessmemories.us9.list-manage.com/subscribe/post?u=c28e7eb4137f0cd0a5280399c&amp;id=eb2f221e57&amp;f_id=0053c2e1f0" method="post" target="_blank">
+        <h2>Join the mailing list</h2>
+        <label>First name (optional) <input name="FNAME" autocomplete="given-name" maxlength="60"></label>
+        <label>Email <input name="EMAIL" type="email" autocomplete="email" required></label>
+        <div class="trap" aria-hidden="true"><input name="b_c28e7eb4137f0cd0a5280399c_eb2f221e57" tabindex="-1" autocomplete="off" value=""></div>
+        <button class="btn big" type="submit">Sign Me Up</button>
+        <p class="msg" id="signupMsg" role="status"></p>
+        <p class="fine">Show dates and band news only. Unsubscribe any time. Our list is looked after by Mailchimp.</p>
+      </form>
+    </section>
 
     <!-- ================= GALLERY ================= -->
     <section class="page" id="page-gallery">
@@ -1006,7 +1032,7 @@
   }
 
   /* ---------- Pages: one page shows at a time, chosen by the menu ---------- */
-  const PAGES = ["home", "tour", "gallery", "reviews", "contact"];
+  const PAGES = ["home", "tour", "gallery", "reviews", "contact", "signup"];
   function show() {
     const id = PAGES.includes(location.hash.slice(1)) ? location.hash.slice(1) : "home";
     PAGES.forEach(p => document.getElementById("page-" + p).hidden = p !== id);
@@ -1056,6 +1082,28 @@
   });
   lightbox.addEventListener("click", e => { if (e.target === lightbox) lightbox.close(); });
 
+  // Sign Up: sends the address straight to the band's Mailchimp list and shows the answer on the page
+  document.getElementById("signupForm").addEventListener("submit", e => {
+    e.preventDefault();
+    const f = e.target, msg = document.getElementById("signupMsg"), btn = f.querySelector("button");
+    const say = (t, ok) => { msg.textContent = t; msg.className = "msg " + (ok ? "ok" : "bad"); btn.disabled = false; };
+    if (f.querySelector(".trap input").value) return;               // filled in by a robot
+    btn.disabled = true; msg.className = "msg"; msg.textContent = "Signing you up...";
+    const cb = "mc" + Date.now(), s = document.createElement("script");
+    const done = () => { clearTimeout(timer); s.remove(); window[cb] = () => {}; };
+    const fail = () => { done(); say("Sorry, that didn't go through. Please try again in a minute.", false); };
+    const timer = setTimeout(fail, 12000);
+    window[cb] = r => {
+      done();
+      const t = new DOMParser().parseFromString(String(r.msg || ""), "text/html").body.textContent.replace(/^\d+ - /, "");
+      if (r.result === "success") { f.reset(); say(/confirm/i.test(t) ? "Nearly there! Check your email and press the link to confirm." : "You're on the list. See you at a show!", true); }
+      else if (/already subscribed|already a list member/i.test(t)) say("You're already on the list. See you at a show!", true);
+      else say(t || "Sorry, that didn't go through. Please try again.", false);
+    };
+    s.onerror = fail;
+    s.src = f.action.replace("/post?", "/post-json?") + "&" + new URLSearchParams(new FormData(f)) + "&c=" + cb;
+    document.head.appendChild(s);
+  });
 
 
   render(TYPED_DATES);
