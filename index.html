@@ -589,6 +589,12 @@
   @media (min-width: 1000px) { .popup { left: calc((100% - var(--logo) - 14px) / 2); width: min(720px, 100% - var(--logo) - 62px); } }
   @media (max-width: 999px) { body:has(.popup:not([hidden])) :is(.socials, .fades) { visibility: hidden; } body:has(.popup:not([hidden])) .fades figure { visibility: hidden; } }
   @media (max-width: 600px) { .popup { padding: 22px 20px 16px; } .popup h2 { font-size: 32px; margin-right: 46px; } .popup p { font-size: 22px; } .pop-x { top: 6px; right: 6px; width: 56px; height: 56px; padding: 14px; } .pop-row { flex-direction: column; } .pop-row input { font-size: 22px; } .pop-row button { font-size: 23px; } .popup .msg { font-size: 20px; } .popup .thanks { font-size: 24px; } .popup .fine { font-size: 15px; } }
+  /* Banner: the date and venue open the Tour page */
+  .next-main .go { color: #fff; text-decoration: none; transition: background .15s, color .15s; }
+  .next-main a.go:not(.count) { display: block; min-width: 0; justify-self: start; }
+  .next-main:has(.go:hover) .when, .next-main .go:focus-visible .when { color: #ff8fc9; }
+  .next-main:has(.go:hover) .count { background: #147fae; }
+  .next-main .go:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
   .next-main[hidden], .next-none[hidden], .socials[hidden], [data-social][hidden], .if-contact[hidden] { display: none !important; }
   @media (min-width: 1000px) { .next { min-height: 48px; } }
 </style>
@@ -601,8 +607,8 @@
   <a class="logo-link" href="#home"><picture><source media="(min-width: 1000px)" srcset="images/logo-sticker-3.svg"><img class="logo" src="images/logo-square.svg" alt="Careless Memories - Ultimate Duran Duran &amp; 80's New Wave" width="800" height="800"></picture></a>
   <div class="next">
     <div class="next-main" id="nextShow" hidden>
-      <div class="count" id="nextCount"><b></b><span></span></div>
-      <div><span class="label">Next show</span><span class="when" id="nextWhen"></span><span class="where" id="nextWhere"></span></div>
+      <a class="count go" id="nextCount" href="#tour" title="See all tour dates"><b></b><span></span></a>
+      <a class="go" href="#tour" title="See all tour dates"><span class="label">Next show</span><span class="when" id="nextWhen"></span><span class="where" id="nextWhere"></span></a>
       <a class="btn big" id="nextBtn" href="#tour">Book Online</a>
       <span class="top-socials"><a data-social="facebook" target="_blank" rel="noopener" aria-label="Facebook" hidden><svg viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.3v7A10 10 0 0 0 22 12z"/></svg></a>
       <a data-social="instagram" target="_blank" rel="noopener" aria-label="Instagram" hidden><svg viewBox="0 0 24 24"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 8.2a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4zM17.3 5.5a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zM21.9 7.1c-.1-1.6-.4-3-1.6-4.2S17.6 1.4 16 1.3C14.3 1.2 9.7 1.2 8 1.3c-1.6.1-3 .4-4.2 1.6S2.2 5.5 2.1 7.1C2 8.8 2 13.4 2.1 15.1c.1 1.6.4 3 1.6 4.2s2.6 1.5 4.2 1.6c1.7.1 6.3.1 8 0 1.6-.1 3-.4 4.2-1.6s1.5-2.6 1.6-4.2c.1-1.7.1-6.3.2-8zM19.8 17a3.3 3.3 0 0 1-1.8 1.8c-1.3.5-4.3.4-5.9.4s-4.6.1-5.9-.4A3.3 3.3 0 0 1 4.4 17c-.5-1.3-.4-4.3-.4-5.9s-.1-4.6.4-5.9A3.3 3.3 0 0 1 6.2 3.4c1.3-.5 4.3-.4 5.9-.4s4.6-.1 5.9.4a3.3 3.3 0 0 1 1.8 1.8c.5 1.3.4 4.3.4 5.9s.1 4.6-.4 5.9z"/></svg></a></span>
@@ -1081,6 +1087,7 @@
     slim();
   }
   window.addEventListener("hashchange", show);
+  document.querySelectorAll(".next-main .go").forEach(a => a.addEventListener("click", () => window.scrollTo(0, 0)));   // already on Tour: back to the top
   // Slim banner once the page is scrolled (computers only, see .slim in the styles)
   const slim = () => document.body.classList.toggle("slim", scrollY > 40);
   window.addEventListener("scroll", slim, { passive: true });
