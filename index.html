@@ -396,10 +396,10 @@
     header { transition: min-height .25s, padding .25s; }
     nav ul { transition: padding .25s; }
     .logo-link { transition: width .35s ease-out; }
-    /* Tour has Home's big logo, so its list sits to the left of it (centred again when there is room) */
-    main:has(#page-tour:not([hidden])) .wrap { --w: min(900px, 100vw - var(--logo) - 78px);
+    /* Every page has the big logo, so the inner pages sit to the left of it (centred again when there is room) */
+    body.inner .wrap { --w: min(900px, 100vw - var(--logo) - 78px);
       width: var(--w); max-width: none; margin-left: max(0px, min((100vw - var(--w)) / 2 - 18px, 100vw - var(--logo) - var(--w) - 78px)); }
-    /* Once scrolled: the very big logo on Home and Tour eases down to --mini. Other pages keep their logo exactly as it is. */
+    /* Once scrolled: the very big logo eases down to --mini, on every page. */
     body.big-logo.slim { --mini: clamp(180px, 14vw, 230px); }
     body.big-logo.slim header { padding-right: calc(var(--mini) + 44px); }
     body.big-logo.slim nav ul { padding-right: calc(var(--mini) + 24px); }
@@ -991,7 +991,7 @@
     PAGES.forEach(p => document.getElementById("page-" + p).hidden = p !== id);
     document.querySelectorAll("nav a").forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#" + id));
     document.getElementById("nav").classList.remove("open");
-    document.body.classList.toggle("big-logo", id === "home" || id === "tour");
+    document.body.classList.toggle("inner", id !== "home");
     window.scrollTo(0, 0);
     slim();
   }
