@@ -564,6 +564,14 @@
   #signupForm .msg { margin: 0; min-height: 1.4em; font-size: 18px; color: #fff; } #signupForm .msg.ok { color: #8fdcfa; } #signupForm .msg.bad { color: #ff9fcf; }
   #signupForm .fine { margin: 0; font-size: 15px; line-height: 1.45; color: #ddd; }
   .trap { position: absolute; left: -5000px; }
+  form.signup .trap { position: absolute; }
+  #contactForm { max-width: none; margin: 0; grid-template-columns: 1fr 1fr; gap: 18px; padding: 28px; }
+  #contactForm label { font: 600 18px Oswald, sans-serif; letter-spacing: .5px; color: #fff; align-content: start; }
+  #contactForm input, #contactForm select, #contactForm textarea { width: 100%; box-sizing: border-box; font-size: 18px; color-scheme: dark; }
+  #contactForm .opt { font-size: 15px; color: #cfcfcf; }
+  #contactForm label:has(textarea), #contactForm button, #contactForm .msg { grid-column: 1 / -1; }
+  #contactForm .msg { font-size: 20px; color: #fff; } #contactForm .msg.ok { color: #8fdcfa; } #contactForm .msg.bad { color: #ff9fcf; }
+  @media (max-width: 700px) { #contactForm { grid-template-columns: 1fr; padding: 20px; } }
   @media (min-width: 1000px) { body.inner #signupForm { margin-left: 0; } #page-signup .lead { margin-left: 0; } }
   /* Sign-up pop-up: a card in the middle of the screen, 70% solid. The page stays usable behind it */
   .popup { position: fixed; left: 50%; top: 50%; z-index: 30; width: min(720px, 100vw - 24px); max-height: calc(100vh - 24px); overflow: auto; box-sizing: border-box; padding: 30px 36px 21px; transform: translate(-50%, -50%); text-shadow: 0 0 3px #000, 0 2px 4px #000;
@@ -632,7 +640,7 @@
     </div>
     <div class="next-none" id="nextNone" hidden><span class="when" id="noShows">New dates coming soon</span><span class="where" id="noShowsLine">Melbourne &amp; Sydney, touring Australia-wide</span></div>
     <div class="next-more" id="nextMore"></div>
-    <div class="next-links"><a href="#tour">All tour dates</a><a class="if-contact" href="#contact" hidden>Book the band for your event</a><a href="#signup">Join the mailing list</a></div>
+    <div class="next-links"><a href="#tour">All tour dates</a><a class="if-contact" href="#contact">Book the band for your event</a><a href="#signup">Join the mailing list</a></div>
   </div>
 </header>
 </div>
@@ -644,7 +652,7 @@
     <li><a href="#tour">Tour</a></li>
     <li><a href="#gallery">Gallery</a></li>
     <li><a href="#reviews">Reviews</a></li>
-    <li class="if-contact" hidden><a href="#contact">Contacts</a></li>
+    <li class="if-contact"><a href="#contact">Contacts</a></li>
     <li><a href="#signup">Sign Up</a></li>
   </ul>
 </nav>
@@ -806,6 +814,21 @@
       <div class="contacts">
         <div class="card"><h3>Bookings &amp; Enquiries</h3><dl id="contactList"></dl></div>
       </div>
+      <h2>Send an Enquiry</h2>
+      <form class="signup" id="contactForm" action="https://formspree.io/f/mpprkkgz" method="POST" novalidate>
+        <label>Name <input name="name" autocomplete="name" required></label>
+        <label>Email <input name="email" type="email" autocomplete="email" required></label>
+        <label>Phone <span class="opt">(optional)</span> <input name="phone" type="tel" autocomplete="tel"></label>
+        <label>What's it about?
+          <select name="topic"><option value="">Choose one</option><option>Booking: venue or festival</option><option>Booking: corporate or private event</option><option>Media &amp; press</option><option>Something else</option></select>
+        </label>
+        <label>Event date <span class="opt">(if booking)</span> <input name="date" type="date"></label>
+        <label>Venue and town <span class="opt">(if booking)</span> <input name="venue"></label>
+        <label>Message <textarea name="message" required></textarea></label>
+        <label class="trap" aria-hidden="true">Leave this empty <input name="_gotcha" tabindex="-1" autocomplete="off"></label>
+        <button class="btn big" type="submit">Send Enquiry</button>
+        <p class="msg" id="contactMsg" aria-live="polite"></p>
+      </form>
     </section>
   </div>
 </main>
@@ -1243,6 +1266,20 @@
   });
   setTimeout(openPopup, 4000);
 
+  // Contact box: Formspree emails each enquiry to the band (Garry's Formspree account)
+  document.getElementById("contactForm").addEventListener("submit", e => {
+    e.preventDefault();
+    const f = e.target, msg = document.getElementById("contactMsg"), btn = f.querySelector("button[type=submit]");
+    const say = (t, ok) => { msg.textContent = t; msg.className = "msg " + (ok ? "ok" : "bad"); btn.disabled = false; };
+    if (btn.disabled || f._gotcha.value) return;               // already sending, or filled in by a robot
+    if (!f.elements.name.value.trim() || !f.message.value.trim() || !f.email.value.trim() || !f.email.checkValidity()) return say("Please add your name, a valid email and a message.");
+    btn.disabled = true; msg.className = "msg"; msg.textContent = "Sending...";
+    const d = new FormData(); d.append("_subject", "Website enquiry from " + f.elements.name.value.trim());
+    new FormData(f).forEach((v, k) => { if (String(v).trim()) d.append(k, v); });      // leave the blanks out of the email
+    fetch(f.action, { method: "POST", body: d, headers: { Accept: "application/json" } })
+      .then(r => { if (!r.ok) throw new Error(r.status); f.reset(); say("Thanks! Your message is on its way to the band.", true); })
+      .catch(() => say("Sorry, that didn't send. Please try again in a moment, or phone us."));
+  });
 
   render(TYPED_DATES);
 
@@ -1317,7 +1354,7 @@
       const mail = m => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m || "") ? `<a href="mailto:${esc(m)}">${esc(m)}</a>` : "";
       const tel = p => p ? `<a href="tel:${esc(p.replace(/[^\d+]/g, ""))}">${esc(p)}</a>` : "";
       const rows = [["Contact", esc(C.bookingcontactname || "")], ["Phone", tel(C.bookingphone)], ["Email", mail(C.bookingemail)], ["Media", mail(C.mediaemail)], ["Based in", esc(C.basedin || "")]].filter(r => r[1]);
-      const ok = !!(tel(C.bookingphone) || mail(C.bookingemail) || mail(C.mediaemail));
+      const ok = !!($("contactForm") || tel(C.bookingphone) || mail(C.bookingemail) || mail(C.mediaemail));
       $("contactList").innerHTML = rows.map(r => `<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join("");
       document.querySelectorAll(".if-contact").forEach(el => show_(el, ok));
       ["facebook", "instagram"].forEach(n => document.querySelectorAll(`[data-social="${n}"]`).forEach(a => {
