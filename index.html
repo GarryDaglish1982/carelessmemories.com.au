@@ -633,6 +633,21 @@
     .contact-cols .contacts dd { font-size: 19px; margin-bottom: 8px; }
   }
 
+  /* Contacts on computers: the form fills the screen to near the bottom, so nothing scrolls until a long message makes it taller */
+  @media (min-width: 760px) {
+    body.on-contact { display: flex; flex-direction: column; min-height: 100vh; min-height: 100svh; }
+    body.on-contact main { flex: 1 0 auto; display: flex; flex-direction: column; min-height: 0; padding-bottom: 20px; }
+    body.on-contact main > .wrap, body.on-contact #page-contact, body.on-contact .contact-cols { flex: 1 0 auto; }
+    body.on-contact main > .wrap, body.on-contact #page-contact, .on-contact .enquiry { display: flex; flex-direction: column; }
+    body.on-contact .contact-cols { align-items: stretch; }
+    body.on-contact .contact-cols .contacts { align-self: start; }
+    .on-contact .enquiry #contactForm { flex: 1 0 auto; grid-template-rows: auto 1fr auto auto; }
+    .on-contact #contactForm label:has(textarea) { display: flex; flex-direction: column; }
+    .on-contact .enquiry #contactForm textarea { flex: 1 0 70px; height: auto; }
+    body.on-contact footer { padding: 9px 16px; }
+  }
+  .enquiry #contactForm textarea { resize: none; }
+
   /* Banner: Book Online sits right beside the date and venue (under them where it's narrow); More Shows is on its own. Same shape and size */
   .next-info { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 22px; min-width: 0; }
   .next-main .slant { box-sizing: border-box; min-width: 138px; text-align: center; white-space: nowrap; padding: 10px 22px 11px; font-size: 16px; clip-path: polygon(11px 0, 100% 0, calc(100% - 11px) 100%, 0 100%); }
@@ -1037,6 +1052,13 @@
   }
   drawQuotes(REVIEWS, VENUES);
 
+  /* Contacts: the message box grows with a long message, and only then does the page scroll */
+  {
+    const fit = t => { t.style.minHeight = ""; if (t.scrollHeight > t.clientHeight + 1) t.style.minHeight = t.scrollHeight + 4 + "px"; };
+    document.addEventListener("input", e => { if (e.target.matches("#contactForm textarea")) fit(e.target); });
+    document.addEventListener("reset", e => { if (e.target.id === "contactForm") e.target.querySelector("textarea").style.minHeight = ""; });
+  }
+
   /* ---------- Home page music ----------
      MUSIC.src empty = no music and no button. Use the band's OWN recording only.
      Browsers block sound until the visitor interacts, so the clip starts on
@@ -1155,6 +1177,7 @@
     document.querySelectorAll("nav a").forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#" + id));
     document.getElementById("nav").classList.remove("open");
     document.body.classList.toggle("inner", id !== "home");
+    document.body.classList.toggle("on-contact", id === "contact");
     window.scrollTo(0, 0);
     slim();
   }
