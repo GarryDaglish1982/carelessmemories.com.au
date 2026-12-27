@@ -585,6 +585,8 @@
   .popup .thanks { margin: 10px 0 12px; padding: 15px 21px; font-size: 30px; font-weight: 600; background: #147fae; }
   .popup .fine { margin: 15px 0 0; font-size: 19px; color: #eee; }
   .popup.joined .pop-row, .popup.joined #popText { display: none; }
+  /* computers: centred between the left edge and the start of the big logo */
+  @media (min-width: 1000px) { .popup { left: calc((100% - var(--logo) - 14px) / 2); width: min(720px, 100% - var(--logo) - 62px); } }
   @media (max-width: 999px) { body:has(.popup:not([hidden])) :is(.socials, .fades) { visibility: hidden; } body:has(.popup:not([hidden])) .fades figure { visibility: hidden; } }
   @media (max-width: 600px) { .popup { padding: 22px 20px 16px; } .popup h2 { font-size: 32px; margin-right: 46px; } .popup p { font-size: 22px; } .pop-x { top: 6px; right: 6px; width: 56px; height: 56px; padding: 14px; } .pop-row { flex-direction: column; } .pop-row input { font-size: 22px; } .pop-row button { font-size: 23px; } .popup .msg { font-size: 20px; } .popup .thanks { font-size: 24px; } .popup .fine { font-size: 15px; } }
   .next-main[hidden], .next-none[hidden], .socials[hidden], [data-social][hidden], .if-contact[hidden] { display: none !important; }
