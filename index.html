@@ -365,7 +365,7 @@
      left clear on the right. The dates are already in the banner, so the second list is hidden here (phones keep it).
      The bio comes after a scroll. Earlier layouts are kept in the versions folder. */
   @media (min-width: 1000px) {
-    body:has(#page-home:not([hidden])) { 
+    body.big-logo { 
       /* as big as fits: either beside the second guitarist or above his head, and clear of the quotes */
       --logo: clamp(200px, min(33vw, 68vh, max((100vw - var(--p) * .885 - 14px) / .87, 41.5vh + 82px)), 640px);   /* bigger on Home; other pages need room for their text */
       --start: 14px; --top: 274px; --v: max(380px, min(50vw, (100vh - var(--bar) - 36px) / 1.1778 * 16 / 9) * .85); }   /* .85 = video size; 1 fills the height under the banner */
@@ -396,11 +396,14 @@
     header { transition: min-height .25s, padding .25s; }
     nav ul { transition: padding .25s; }
     .logo-link { transition: width .35s ease-out; }
-    /* Once scrolled: Home's very big logo eases down to --mini. Other pages keep their logo exactly as it is. */
-    body.slim:has(#page-home:not([hidden])) { --mini: clamp(180px, 14vw, 230px); }
-    body.slim:has(#page-home:not([hidden])) header { padding-right: calc(var(--mini) + 44px); }
-    body.slim:has(#page-home:not([hidden])) nav ul { padding-right: calc(var(--mini) + 24px); }
-    body.slim:has(#page-home:not([hidden])) .logo-link { width: var(--mini); }
+    /* Tour has Home's big logo, so its list sits to the left of it (centred again when there is room) */
+    main:has(#page-tour:not([hidden])) .wrap { --w: min(900px, 100vw - var(--logo) - 78px);
+      width: var(--w); max-width: none; margin-left: max(0px, min((100vw - var(--w)) / 2 - 18px, 100vw - var(--logo) - var(--w) - 78px)); }
+    /* Once scrolled: the very big logo on Home and Tour eases down to --mini. Other pages keep their logo exactly as it is. */
+    body.big-logo.slim { --mini: clamp(180px, 14vw, 230px); }
+    body.big-logo.slim header { padding-right: calc(var(--mini) + 44px); }
+    body.big-logo.slim nav ul { padding-right: calc(var(--mini) + 24px); }
+    body.big-logo.slim .logo-link { width: var(--mini); }
     .next-more, .next-links { display: none; }
     .count { padding: 5px 20px 6px; min-width: 92px; }
     .count b { font-size: 28px; }
@@ -437,7 +440,7 @@
   }
   /* Squarer computer screens: the photo fills nearly the whole width, so a smaller logo with the quotes just under it */
   @media (min-width: 1000px) and (max-aspect-ratio: 17/10) {
-    body:has(#page-home:not([hidden])) { --logo: clamp(200px, 24vw, 500px); }
+    body.big-logo { --logo: clamp(200px, 24vw, 500px); }
     .fades { bottom: auto; top: calc(var(--logo) * .94 - 118px); width: 35%; align-items: start; }
   }
   .venues { display: none; }
@@ -534,7 +537,7 @@
   @media (min-width: 1000px) { .next { min-height: 48px; } }
 </style>
 </head>
-<body>
+<body class="big-logo">
 
 <div class="topbar">
 <div class="hero">
@@ -755,7 +758,8 @@
 
   const fmt = d => `${DAYS[d.getDay()]} ${d.getDate()} ${MONTHS[d.getMonth()]}, ${d.getFullYear()}`;
   const esc = v => String(v).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-  const safeUrl = u => /^https?:\/\//i.test((u||"").trim()) ? u.trim() : "";
+  // Accepts links however they are typed: https://..., www.moshtix.com.au or moshtix.com.au/event
+  const safeUrl = u => { u = (u || "").trim(); if (/^https?:\/\/\S+$/i.test(u)) return u; return /^[a-z0-9-]+(\.[a-z0-9-]+)+([\/?#:]\S*)?$/i.test(u) ? "https://" + u : ""; };
 
   function render(csv) {
     const rows = parseCSV(csv).slice(1).filter(r => r.some(c => c.trim()));
@@ -987,13 +991,15 @@
     PAGES.forEach(p => document.getElementById("page-" + p).hidden = p !== id);
     document.querySelectorAll("nav a").forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#" + id));
     document.getElementById("nav").classList.remove("open");
+    document.body.classList.toggle("big-logo", id === "home" || id === "tour");
     window.scrollTo(0, 0);
+    slim();
   }
   window.addEventListener("hashchange", show);
   // Slim banner once the page is scrolled (computers only, see .slim in the styles)
   const slim = () => document.body.classList.toggle("slim", scrollY > 40);
   window.addEventListener("scroll", slim, { passive: true });
-  slim();
+  ["scrollend", "resize", "pageshow"].forEach(n => window.addEventListener(n, slim));
   show();
 
   // Gallery photos: add new ones to this list (thumb = small tile, full = large view)
