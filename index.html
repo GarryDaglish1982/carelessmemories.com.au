@@ -62,14 +62,14 @@
   @media (max-width: 860px) {
     header { grid-template-columns: 220px minmax(0, 1fr); }
     .next-main { grid-template-columns: auto minmax(0, 1fr); }
-    .next-main #nextBtn { grid-column: 2; justify-self: start; }
+    .next-main #moreShows { grid-column: 2; justify-self: start; }
     .next-more { display: none; }
   }
   @media (max-width: 600px) {
     header { grid-template-columns: 150px minmax(0, 1fr); padding: 10px 14px 12px; gap: 14px; }
     .next { gap: 10px; }
     .next-main { grid-template-columns: minmax(0, 1fr); gap: 8px; justify-items: start; }
-    .next-main #nextBtn { grid-column: 1; }
+    .next-main #moreShows { grid-column: 1; }
     .count { display: flex; align-items: baseline; gap: 6px; padding: 4px 18px 5px; min-width: 0; clip-path: polygon(8% 0, 100% 0, 92% 100%, 0 100%); }
     .count b, .count.word b { font-size: 22px; padding: 0; }
     .next .label { display: none; }
@@ -613,13 +613,13 @@
   .lightbox.vbox .sound-on { right: 2.5%; background: var(--accent); font-size: 16px; padding: 9px 24px 11px; }
   .lightbox.vbox .sound-on.on { background: var(--blue); }
 
-  /* Banner: More Shows sits right beside the date and venue (under them where it's narrow); Book Online stays on its own */
+  /* Banner: Book Online sits right beside the date and venue (under them where it's narrow); More Shows is on its own. Same shape and size */
   .next-info { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 22px; min-width: 0; }
-  .more-shows { background: #147fae; white-space: nowrap; padding: 9px 20px 10px; font-size: 15px; clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%); }
+  .next-main .slant { box-sizing: border-box; min-width: 138px; text-align: center; white-space: nowrap; padding: 10px 22px 11px; font-size: 16px; clip-path: polygon(11px 0, 100% 0, calc(100% - 11px) 100%, 0 100%); }
+  .more-shows { background: #147fae; }
   .more-shows[hidden] { display: none; }
-  #nextBtn { white-space: nowrap; }
   @media (min-width: 1000px) { .next-info { flex-wrap: nowrap; } }
-  @media (min-width: 1000px) and (max-width: 1250px) { .next-info { gap: 14px; } .more-shows { padding: 8px 15px 9px; font-size: 14px; } #nextBtn { padding: 10px 14px; font-size: 15px; } }
+  @media (min-width: 1000px) and (max-width: 1250px) { .next-info { gap: 14px; } .next-main .slant { min-width: 112px; padding: 8px 15px 9px; font-size: 14px; } }
 
   /* Banner: the date and venue open the Tour page */
   .next-main .go { color: #fff; text-decoration: none; transition: background .15s, color .15s; }
@@ -640,8 +640,8 @@
   <div class="next">
     <div class="next-main" id="nextShow" hidden>
       <a class="count go" id="nextCount" href="#tour" title="See all tour dates"><b></b><span></span></a>
-      <div class="next-info"><a class="go" href="#tour" title="See all tour dates"><span class="label">Next show</span><span class="when" id="nextWhen"></span><span class="where" id="nextWhere"></span></a><a class="btn more-shows" id="moreShows" href="#tour">More Shows</a></div>
-      <a class="btn big" id="nextBtn" href="#tour">Book Online</a>
+      <div class="next-info"><a class="go" href="#tour" title="See all tour dates"><span class="label">Next show</span><span class="when" id="nextWhen"></span><span class="where" id="nextWhere"></span></a><a class="btn slant" id="nextBtn" href="#tour">Book Online</a></div>
+      <a class="btn slant more-shows" id="moreShows" href="#tour">More Shows</a>
       <span class="top-socials"><a data-social="facebook" target="_blank" rel="noopener" aria-label="Facebook" hidden><svg viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.3v7A10 10 0 0 0 22 12z"/></svg></a>
       <a data-social="instagram" target="_blank" rel="noopener" aria-label="Instagram" hidden><svg viewBox="0 0 24 24"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 8.2a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4zM17.3 5.5a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zM21.9 7.1c-.1-1.6-.4-3-1.6-4.2S17.6 1.4 16 1.3C14.3 1.2 9.7 1.2 8 1.3c-1.6.1-3 .4-4.2 1.6S2.2 5.5 2.1 7.1C2 8.8 2 13.4 2.1 15.1c.1 1.6.4 3 1.6 4.2s2.6 1.5 4.2 1.6c1.7.1 6.3.1 8 0 1.6-.1 3-.4 4.2-1.6s1.5-2.6 1.6-4.2c.1-1.7.1-6.3.2-8zM19.8 17a3.3 3.3 0 0 1-1.8 1.8c-1.3.5-4.3.4-5.9.4s-4.6.1-5.9-.4A3.3 3.3 0 0 1 4.4 17c-.5-1.3-.4-4.3-.4-5.9s-.1-4.6.4-5.9A3.3 3.3 0 0 1 6.2 3.4c1.3-.5 4.3-.4 5.9-.4s4.6-.1 5.9.4a3.3 3.3 0 0 1 1.8 1.8c.5 1.3.4 4.3.4 5.9s.1 4.6-.4 5.9z"/></svg></a></span>
     </div>
