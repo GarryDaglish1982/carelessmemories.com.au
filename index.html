@@ -613,6 +613,26 @@
   .lightbox.vbox .sound-on { right: 2.5%; background: var(--accent); font-size: 16px; padding: 9px 24px 11px; }
   .lightbox.vbox .sound-on.on { background: var(--blue); }
 
+  /* Contacts: details and the enquiry form side by side, so the form shows without scrolling. Phones: form first */
+  .contact-cols { display: flex; flex-direction: column-reverse; gap: 18px; }
+  .contact-cols .contacts { margin: 0; }
+  .enquiry h2 { margin: 0 0 10px; }
+  #page-contact .lead { margin-bottom: 14px; }
+  .enquiry #contactForm { gap: 12px; padding: 16px 18px; }
+  .enquiry #contactForm label { gap: 4px; font-size: 16px; }
+  .enquiry #contactForm input { padding: 8px 10px; }
+  .enquiry #contactForm textarea { min-height: 0; height: 110px; padding: 8px 10px; }
+  .enquiry #contactForm .msg { font-size: 18px; min-height: 0; } .enquiry #contactForm .msg:empty { display: none; }
+  @media (min-width: 760px) {
+    .contact-cols { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); align-items: start; }
+    .contact-cols .contacts { display: block; }
+    .contact-cols .contacts .card { padding: 18px; }
+    .contact-cols .contacts h3 { font-size: 24px; }
+    .contact-cols .contacts dl { grid-template-columns: 1fr; gap: 5px; }
+    .contact-cols .contacts dt { font-size: 13px; padding: 6px 20px 7px 12px; }
+    .contact-cols .contacts dd { font-size: 19px; margin-bottom: 8px; }
+  }
+
   /* Banner: Book Online sits right beside the date and venue (under them where it's narrow); More Shows is on its own. Same shape and size */
   .next-info { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 22px; min-width: 0; }
   .next-main .slant { box-sizing: border-box; min-width: 138px; text-align: center; white-space: nowrap; padding: 10px 22px 11px; font-size: 16px; clip-path: polygon(11px 0, 100% 0, calc(100% - 11px) 100%, 0 100%); }
@@ -818,9 +838,10 @@
     <section class="page" id="page-contact">
       <h1 class="page-title"><span>Contacts</span></h1>
       <p class="lead" id="contactLead">Book Careless Memories for your venue, festival, corporate or private event, or get in touch with the band.</p>
-      <div class="contacts">
+      <div class="contact-cols"><div class="contacts">
         <div class="card"><h3>Bookings &amp; Enquiries</h3><dl id="contactList"></dl></div>
       </div>
+      <div class="enquiry">
       <h2>Send an Enquiry</h2>
       <form class="signup" id="contactForm" action="https://formspree.io/f/mpprkkgz" method="POST" novalidate>
         <label>Name <input name="name" autocomplete="name" required></label>
@@ -830,6 +851,7 @@
         <button class="btn big" type="submit">Send Enquiry</button>
         <p class="msg" id="contactMsg" aria-live="polite"></p>
       </form>
+      </div></div>
     </section>
   </div>
 </main>
