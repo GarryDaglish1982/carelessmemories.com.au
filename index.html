@@ -1018,7 +1018,7 @@
      MUSIC.src empty = no music and no button. Use the band's OWN recording only.
      Browsers block sound until the visitor interacts, so the clip starts on
      their first tap or click on the Home page, or from the speaker button. */
-  const MUSIC = window.MUSIC_OVERRIDE || { src: "", start: 0, end: 14.9, fade: 1.5 };
+  const MUSIC = window.MUSIC_OVERRIDE || { src: "audio/opening.m4a", start: 0, end: 30, fade: 2 };
   const START_VOLUME = .4;   // how loud the Home page music and video start: 0 = silent, 1 = full
   const soundBtn = document.getElementById("soundBtn");
   const feature = document.querySelector("video.feature");
