@@ -640,7 +640,8 @@
     body.on-contact main > .wrap, body.on-contact #page-contact, body.on-contact .contact-cols { flex: 1 0 auto; }
     body.on-contact main > .wrap, body.on-contact #page-contact, .on-contact .enquiry { display: flex; flex-direction: column; }
     body.on-contact .contact-cols { align-items: stretch; }
-    body.on-contact .contact-cols .contacts { align-self: start; }
+    body.on-contact .contact-cols .contacts { display: flex; flex-direction: column; }   /* same bottom edge as the form */
+    body.on-contact .contact-cols .contacts .card { flex: 1 0 auto; box-sizing: border-box; }
     .on-contact .enquiry #contactForm { flex: 1 0 auto; grid-template-rows: auto 1fr auto auto; }
     .on-contact #contactForm label:has(textarea) { display: flex; flex-direction: column; }
     .on-contact .enquiry #contactForm textarea { flex: 1 0 70px; height: auto; }
