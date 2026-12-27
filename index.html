@@ -568,10 +568,16 @@
   #contactForm { max-width: none; margin: 0; grid-template-columns: 1fr 1fr; gap: 18px; padding: 28px; }
   #contactForm label { font: 600 18px Oswald, sans-serif; letter-spacing: .5px; color: #fff; align-content: start; }
   #contactForm input, #contactForm select, #contactForm textarea { width: 100%; box-sizing: border-box; font-size: 18px; color-scheme: dark; }
-  #contactForm .opt { font-size: 15px; color: #cfcfcf; }
+  #contactForm fieldset { grid-column: 1 / -1; border: 0; margin: 0; padding: 0; min-width: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  #contactForm fieldset[hidden] { display: none; }
+  #contactForm .wide { grid-column: 1 / -1; }
+  #contactForm .book-btn { justify-self: start; display: flex; align-items: center; gap: 12px; padding: 11px 30px 12px 26px; background: #147fae; color: #fff; font: 600 18px/1.2 Oswald, sans-serif; text-transform: uppercase; clip-path: polygon(14px 0, 100% 0, calc(100% - 14px) 100%, 0 100%); }
+  #contactForm .book-btn:hover, #contactForm .book-btn:focus-visible { background: #fff; color: #000; }
+  #contactForm .book-btn svg { width: 18px; height: 18px; flex: none; transition: transform .2s; }
+  #contactForm .book-btn[aria-expanded="true"] svg { transform: rotate(180deg); }
   #contactForm label:has(textarea), #contactForm button, #contactForm .msg { grid-column: 1 / -1; }
   #contactForm .msg { font-size: 20px; color: #fff; } #contactForm .msg.ok { color: #8fdcfa; } #contactForm .msg.bad { color: #ff9fcf; }
-  @media (max-width: 700px) { #contactForm { grid-template-columns: 1fr; padding: 20px; } }
+  @media (max-width: 700px) { #contactForm { grid-template-columns: 1fr; padding: 20px; } #contactForm fieldset { grid-template-columns: 1fr; } }
   @media (min-width: 1000px) { body.inner #signupForm { margin-left: 0; } #page-signup .lead { margin-left: 0; } }
   /* Sign-up pop-up: a card in the middle of the screen, 70% solid. The page stays usable behind it */
   .popup { position: fixed; left: 50%; top: 50%; z-index: 30; width: min(720px, 100vw - 24px); max-height: calc(100vh - 24px); overflow: auto; box-sizing: border-box; padding: 30px 36px 21px; transform: translate(-50%, -50%); text-shadow: 0 0 3px #000, 0 2px 4px #000;
@@ -818,13 +824,14 @@
       <form class="signup" id="contactForm" action="https://formspree.io/f/mpprkkgz" method="POST" novalidate>
         <label>Name <input name="name" autocomplete="name" required></label>
         <label>Email <input name="email" type="email" autocomplete="email" required></label>
-        <label>Phone <span class="opt">(optional)</span> <input name="phone" type="tel" autocomplete="tel"></label>
-        <label>What's it about?
-          <select name="topic"><option value="">Choose one</option><option>Booking: venue or festival</option><option>Booking: corporate or private event</option><option>Media &amp; press</option><option>Something else</option></select>
-        </label>
-        <label>Event date <span class="opt">(if booking)</span> <input name="date" type="date"></label>
-        <label>Venue and town <span class="opt">(if booking)</span> <input name="venue"></label>
         <label>Message <textarea name="message" required></textarea></label>
+        <button class="book-btn" id="bookBtn" type="button" aria-expanded="false" aria-controls="bookMore"><span>Is this a booking enquiry?</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5 12 16.5 20 8.5" fill="none" stroke="currentColor" stroke-width="3.2"/></svg></button>
+        <fieldset id="bookMore" hidden disabled>
+          <input type="hidden" name="enquiry" value="Booking">
+          <label>Event date <input name="event date" type="date"></label>
+          <label>Phone <input name="phone" type="tel" autocomplete="tel"></label>
+          <label class="wide">Venue and town <input name="venue and town"></label>
+        </fieldset>
         <label class="trap" aria-hidden="true">Leave this empty <input name="_gotcha" tabindex="-1" autocomplete="off"></label>
         <button class="btn big" type="submit">Send Enquiry</button>
         <p class="msg" id="contactMsg" aria-live="polite"></p>
@@ -1266,6 +1273,11 @@
   });
   setTimeout(openPopup, 4000);
 
+  // Booking questions stay folded away, and out of the email, until the button is pressed
+  const bookBtn = document.getElementById("bookBtn"), bookMore = document.getElementById("bookMore");
+  const booking = on => { bookMore.hidden = bookMore.disabled = !on; bookBtn.setAttribute("aria-expanded", on); };
+  bookBtn.addEventListener("click", () => booking(bookMore.hidden));
+
   // Contact box: Formspree emails each enquiry to the band (Garry's Formspree account)
   document.getElementById("contactForm").addEventListener("submit", e => {
     e.preventDefault();
@@ -1274,10 +1286,10 @@
     if (btn.disabled || f._gotcha.value) return;               // already sending, or filled in by a robot
     if (!f.elements.name.value.trim() || !f.message.value.trim() || !f.email.value.trim() || !f.email.checkValidity()) return say("Please add your name, a valid email and a message.");
     btn.disabled = true; msg.className = "msg"; msg.textContent = "Sending...";
-    const d = new FormData(); d.append("_subject", "Website enquiry from " + f.elements.name.value.trim());
+    const d = new FormData(); d.append("_subject", (bookMore.hidden ? "Website enquiry from " : "Booking enquiry from ") + f.elements.name.value.trim());
     new FormData(f).forEach((v, k) => { if (String(v).trim()) d.append(k, v); });      // leave the blanks out of the email
     fetch(f.action, { method: "POST", body: d, headers: { Accept: "application/json" } })
-      .then(r => { if (!r.ok) throw new Error(r.status); f.reset(); say("Thanks! Your message is on its way to the band.", true); })
+      .then(r => { if (!r.ok) throw new Error(r.status); f.reset(); booking(false); say("Thanks! Your message is on its way to the band.", true); })
       .catch(() => say("Sorry, that didn't send. Please try again in a moment, or phone us."));
   });
 
