@@ -533,6 +533,27 @@
     .previous td.date { width: 108px; padding-left: 8px !important; }
     .contacts dl { grid-template-columns: 1fr; gap: 6px; } .contacts dd { margin-bottom: 10px; }
   }
+  /* Tour page: date strips 25% shorter */
+  #page-tour .upcoming td.date { padding-top: 8px !important; padding-bottom: 8px !important; font-size: 11px; }
+  #page-tour .upcoming td.date .day, #page-tour .upcoming td.date .yr { font-size: 11px; }
+  #page-tour .upcoming td.date b { font-size: 26px; margin: 2px 0 3px; }
+  #page-tour .upcoming td.venue { padding-top: 4px !important; padding-bottom: 5px !important; }
+  #page-tour .upcoming td.venue strong { font-size: clamp(21px, 2.4vw, 28px); line-height: 1.08; }
+  #page-tour .upcoming td.venue .town { font-size: 16px; line-height: 1.2; margin-top: 2px; }
+  #page-tour .upcoming .btn { padding-top: 7px; padding-bottom: 8px; }
+  #page-tour .previous td.date { padding-top: 4px !important; padding-bottom: 4px !important; }
+  #page-tour .previous td.date .day, #page-tour .previous td.date .yr { font-size: 10px; }
+  #page-tour .previous td.date b { font-size: 17px; margin: 1px 0 2px; }
+  #page-tour .previous td.venue { padding-top: 3px !important; padding-bottom: 3px !important; }
+  #page-tour .previous td.venue strong { font-size: 19px; line-height: 1.08; }
+  #page-tour .previous td.venue .town { font-size: 14px; line-height: 1.2; margin-top: 1px; }
+  @media (max-width: 600px) {
+    #page-tour .upcoming td.date b { font-size: 21px; }
+    #page-tour .upcoming td.venue strong { font-size: 20px; }
+    #page-tour .upcoming td.date { padding-top: 6px !important; padding-bottom: 6px !important; }
+    #page-tour .upcoming td.btns { padding-bottom: 5px; }
+    #page-tour .previous td.venue strong { font-size: 17px; }
+  }
   .next-main[hidden], .next-none[hidden], .socials[hidden], [data-social][hidden], .if-contact[hidden] { display: none !important; }
   @media (min-width: 1000px) { .next { min-height: 48px; } }
 </style>
