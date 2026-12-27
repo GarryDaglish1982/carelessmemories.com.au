@@ -18,6 +18,7 @@
 <style>
   :root {
     --accent: #ec2a84;      /* logo pink */
+    --glass: .58;           /* how solid the panels behind the text are: 0 = clear, 1 = solid black */
     --blue: #29b3e6;        /* logo blue */
     --bg: #000;
     --text: #f2f2f2;
@@ -129,7 +130,7 @@
 
   /* ---------- Show list ---------- */
   table { width: 100%; border-collapse: collapse; }
-  .upcoming td { background: #08080b; border: 1px solid #444; padding: 6px 10px; font-size: 14px; text-transform: uppercase; }
+  .upcoming td { background: rgba(5,5,10,var(--glass)); border: 1px solid #444; padding: 6px 10px; font-size: 14px; text-transform: uppercase; }
   .upcoming td.date { white-space: nowrap; width: 30%; }
   .upcoming td.venue a { text-decoration: underline; text-decoration-color: var(--blue); }
   .upcoming td.btns { white-space: nowrap; width: 1%; text-align: right; }
@@ -149,7 +150,7 @@
   @media (prefers-reduced-motion: reduce) { .bg-glitch { display: none; } }
   /* Text sitting straight on the full-strength picture gets a dark strip so it stays readable */
   .page > h2, .home-top h2, .home-rest h2, .page .reviews-list > h3 { width: fit-content; background: #000; padding: 4px 16px 6px; }
-  .page .lead { width: fit-content; background: #08080b; padding: 10px 18px; }
+  .page .lead { width: fit-content; background: rgba(5,5,10,var(--glass)); padding: 10px 18px; }
   .page-title span { background: #000; padding: 2px 16px !important; }
   .tour-title .small, .photo-credits { width: fit-content; margin-left: auto; margin-right: auto; background: #000; padding: 4px 16px; }
   .previous { background: rgba(0,0,0,.88); }
@@ -216,7 +217,7 @@
   .btn.big { padding: 12px 26px; font-size: 17px; }
   .btn.blue { background: var(--blue); }
   .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
-  .card { background: #08080b; padding: 18px; }
+  .card { background: rgba(5,5,10,var(--glass)); padding: 18px; }
   .card h3 { font-family: Oswald, sans-serif; font-weight: 600; margin: 0 0 6px; font-size: 20px; }
   .card p { margin: 0; color: #ccc; line-height: 1.5; }
   .bio { padding: 24px 26px; }
@@ -250,7 +251,7 @@
   .lightbox img { pointer-events: none; }
   .photo-credits { margin-top: 14px; color: #aaa; font-size: 13px; text-align: center; }
   .lightbox button { position: absolute; top: 8px; right: 8px; background: rgba(0,0,0,.6); color: #fff; border: 1px solid #fff; font: 600 14px Oswald, sans-serif; text-transform: uppercase; padding: 6px 12px; cursor: pointer; }
-  blockquote { margin: 0; background: #08080b; border-left: 4px solid var(--blue); padding: 18px 20px; }
+  blockquote { margin: 0; background: rgba(5,5,10,var(--glass)); border-left: 4px solid var(--blue); padding: 18px 20px; }
   blockquote p { margin: 0 0 10px; font-size: 18px; font-style: italic; color: #eee; line-height: 1.5; }
   .reviews-list h3 { font-family: Oswald, sans-serif; font-weight: 600; font-size: 20px; color: var(--blue); margin: 26px 0 12px; }
   .reviews-list h3:first-child { margin-top: 0; }
@@ -258,7 +259,7 @@
   blockquote cite a { color: inherit; text-decoration-color: var(--blue); }
   .reviews-list .cards + h3 { margin-top: 30px; }
   blockquote cite { font-style: normal; color: var(--accent); text-transform: uppercase; font-size: 13px; }
-  form.signup { max-width: 460px; margin: 0 auto; display: grid; gap: 14px; background: #08080b;
+  form.signup { max-width: 460px; margin: 0 auto; display: grid; gap: 14px; background: rgba(5,5,10,var(--glass));
     padding: 24px; }
   form.signup label { display: grid; gap: 6px; font-size: 14px; text-transform: uppercase; color: #ccc; }
   form.signup input, form.signup select { font: inherit; font-size: 16px; padding: 11px 12px; background: #111;
@@ -308,7 +309,7 @@
 
   /* ---------- Computers: big sticker logo spilling over the photo, bio left, video hard right ---------- */
   /* Three dots under the dates: goes to the Tour page */
-  .dots { display: flex; justify-content: center; align-items: center; gap: 7px; height: 34px; margin-top: 4px; background: #08080b;
+  .dots { display: flex; justify-content: center; align-items: center; gap: 7px; height: 34px; margin-top: 4px; background: rgba(5,5,10,var(--glass));
     color: #fff; text-decoration: none; font: 500 15px Oswald, sans-serif; text-transform: uppercase; letter-spacing: .5px; }
   .dots span { margin-right: 5px; }
   .dots:hover, .dots:focus-visible { border-color: var(--blue); }
@@ -347,7 +348,7 @@
     .home-left .bio { flex: 1; }
     .home-right .upcoming, .home-right .upcoming tbody { display: flex; flex-direction: column; flex: 1; margin: 0; width: 100%; gap: 4px; }
     .home-right .upcoming tr { flex: 1; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.3fr) 168px; align-items: center; gap: 12px;
-      background: #08080b; padding: 4px 8px 4px 14px; }
+      background: rgba(5,5,10,var(--glass)); padding: 4px 8px 4px 14px; }
     .home-right .upcoming td { display: block; width: auto; border: 0; background: none; padding: 0; }
     .home-right .upcoming td.date { white-space: normal; }
     .home-right .upcoming .btn { padding: 6px 10px; }
@@ -469,9 +470,9 @@
   @media (prefers-reduced-motion: reduce) { header, nav ul, .logo-link { transition: none !important; } }
   /* ---------- Poster style for everything that comes from Garry's sheet: same lettering, colours and slants as the top bar ---------- */
   .upcoming, .previous, .upcoming tbody, .previous tbody { display: block; background: none; }
-  .upcoming tr, .previous tr { display: flex; align-items: stretch; margin: 0 0 12px; background: linear-gradient(100deg, #08080b 60%, #4a1230); 
+  .upcoming tr, .previous tr { display: flex; align-items: stretch; margin: 0 0 12px; background: linear-gradient(100deg, rgba(5,5,10,var(--glass)) 60%, rgba(239,44,123,.34)); 
     clip-path: polygon(0 0, 100% 0, calc(100% - 22px) 100%, 0 100%); border-bottom: 3px solid var(--blue); }
-  .upcoming tr:nth-child(even) { background: linear-gradient(100deg, #08080b 60%, #0f3a4c); border-bottom-color: var(--accent); }
+  .upcoming tr:nth-child(even) { background: linear-gradient(100deg, rgba(5,5,10,var(--glass)) 60%, rgba(41,179,230,.34)); border-bottom-color: var(--accent); }
   .upcoming td, .previous td, .upcoming tr + tr td { display: block; border: 0; background: none; padding: 0; font-family: Oswald, sans-serif; text-transform: uppercase; color: #fff; }
   .upcoming td.date, .previous td.date { flex: none; width: 168px; padding: 12px 34px 12px 18px !important; background: var(--accent); text-align: center; line-height: 1; clip-path: polygon(0 0, 100% 0, calc(100% - 24px) 100%, 0 100%); white-space: nowrap; }
   .upcoming tr:nth-child(even) td.date { background: #147fae; }
@@ -487,7 +488,7 @@
   .upcoming tr:nth-child(even) td.btns .btn { background: #147fae; }
   .upcoming td.btns .btn:hover, .upcoming tr:nth-child(even) td.btns .btn:hover { background: #fff; color: #000; }
   /* past shows: the same shape, quieter */
-  .previous tr { margin-bottom: 8px; background: #08080b; border-bottom: 2px solid #555; }
+  .previous tr { margin-bottom: 8px; background: rgba(5,5,10,var(--glass)); border-bottom: 2px solid #555; }
   .previous td.date { background: #3a3a40; width: 136px; padding: 8px 28px 8px 14px !important; }
   .previous td.date b { font-size: 21px; margin: 2px 0 3px; }
   .previous td.date .day, .previous td.date .yr { font-size: 11px; }
@@ -496,22 +497,34 @@
   /* section headings, contacts and reviews */
   .page > h2, .page .reviews-list > h3 { font-family: Oswald, sans-serif; font-style: normal; font-weight: 600; text-transform: uppercase; font-size: 24px; color: #fff; background: var(--accent); padding: 6px 34px 8px 18px; clip-path: polygon(0 0, 100% 0, calc(100% - 18px) 100%, 0 100%); }
   .page .reviews-list > h3:nth-of-type(even) { background: #147fae; }
-  .contacts .card { border-bottom: 3px solid var(--accent); background: linear-gradient(120deg, #08080b 55%, #0f3a4c); }
+  .contacts .card { border-bottom: 3px solid var(--accent); background: linear-gradient(120deg, rgba(5,5,10,var(--glass)) 55%, rgba(41,179,230,.34)); }
   .contacts h3 { font-size: 28px; }
   .contacts dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px 18px; align-items: center; }
   .contacts dt { justify-self: start; margin: 0; background: #147fae; color: #fff; font: 600 14px/1 Oswald, sans-serif; text-transform: uppercase; letter-spacing: 1px; padding: 8px 22px 9px 14px; clip-path: polygon(0 0, 100% 0, calc(100% - 12px) 100%, 0 100%); }
   .contacts dd { margin: 0; font: 500 clamp(17px, 2vw, 23px)/1.25 Oswald, sans-serif; color: #fff; overflow-wrap: anywhere; }
   .contacts dd a { color: #fff; text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 5px; }
-  .reviews-list blockquote { font-family: Oswald, sans-serif; border-bottom: 3px solid var(--blue); background: linear-gradient(120deg, #08080b 60%, #3a0f27); }
+  .reviews-list blockquote { font-family: Oswald, sans-serif; border-bottom: 3px solid var(--blue); background: linear-gradient(120deg, rgba(5,5,10,var(--glass)) 60%, rgba(239,44,123,.28)); }
   .reviews-list blockquote p { font: 400 18px/1.4 Oswald, sans-serif; }
   .reviews-list blockquote cite { font: 600 14px/1.3 Oswald, sans-serif; text-transform: uppercase; letter-spacing: .5px; color: #6fd0f5; }
   .page .lead { font-family: Oswald, sans-serif; letter-spacing: .3px; padding: 10px 34px; clip-path: polygon(16px 0, 100% 0, calc(100% - 16px) 100%, 0 100%); }
+  /* see-through panels: a soft shadow keeps the words clear over the stage photo */
+  .card, blockquote, .lead, td.venue, .dots { text-shadow: 0 0 2px #000, 0 1px 3px #000, 0 0 12px rgba(0,0,0,.9); }
+  .card p, .bio p, .member .bio-text p { font-size: 19px; line-height: 1.6; color: #fff; }
+  .card.bio h3, .member h3 { font-size: 28px; }
+  .member .role { font-size: 17px; }
+  td.venue strong { font-size: clamp(24px, 3vw, 35px); }
+  td.venue .town { font-size: 19px; color: #8fdcfa; }
+  .previous td.venue strong { font-size: 23px; color: #fff; } .previous td.venue .town { font-size: 16px; color: #cde; }
+  .page .lead { font-size: 21px; max-width: 760px; color: #fff; }
+  .contacts h3 { font-size: 33px; } .contacts dd { font-size: clamp(20px, 2.3vw, 27px); } .contacts dt { font-size: 16px; }
+  .reviews-list blockquote p { font-size: 21px; color: #fff; } .reviews-list blockquote cite { font-size: 16px; color: #8fdcfa; } blockquote .tag { font-size: 16px; }
   @media (max-width: 600px) {
     .upcoming tr { flex-wrap: wrap; clip-path: polygon(0 0, 100% 0, calc(100% - 14px) 100%, 0 100%); }
     .upcoming td.date { width: 118px; padding: 10px 24px 10px 10px !important; clip-path: polygon(0 0, 100% 0, calc(100% - 16px) 100%, 0 100%); }
     td.date b { font-size: 24px; }
     .upcoming td.venue { flex: 1 1 0; padding: 8px 18px 8px 8px !important; }
-    td.venue strong { font-size: 19px; } td.venue .town { font-size: 14px; }
+    td.venue strong { font-size: 22px; } td.venue .town { font-size: 16px; }
+    .card p, .bio p, .member .bio-text p { font-size: 18px; } .page .lead { font-size: 18px; } .previous td.venue strong { font-size: 19px; }
     .upcoming td.btns { flex: 1 0 100%; padding: 0 20px 12px 12px; text-align: left; }
     .upcoming td.btns:not(:has(a)) { display: none; }
     .previous td.date { width: 108px; padding-left: 8px !important; }
