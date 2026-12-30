@@ -1393,6 +1393,7 @@
     band: csv => rowsOf(csv).forEach(r => {
       const card = document.querySelector(`[data-member="${key(r[0]).replace(/"/g, "")}"]`); if (!card) return;
       if (r[1]) card.querySelector(".role").textContent = r[1];
+      if (key(r[0]) === "johnkater") return; // John's bio lives on the page, not in the sheet
       let box = card.querySelector(".bio-text");
       if (!box) { box = document.createElement("div"); box.className = "bio-text"; card.appendChild(box); }
       box.innerHTML = r[2] ? paras(r[2]) : "";
