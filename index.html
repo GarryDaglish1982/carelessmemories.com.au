@@ -655,6 +655,19 @@
   }
   .enquiry #contactForm textarea { resize: none; }
 
+  /* Sign Up: handwritten "don't forget to sign up!" and arrow. Right of the form, tip level with the email box; on phones above it, pointing down */
+  #page-signup { container-type: inline-size; }
+  .nudged { position: relative; }
+  .nudge { display: flex; align-items: center; justify-content: center; gap: 14px; margin: 4px 0 6px; pointer-events: none; }
+  .nudge img { display: block; width: 170px; height: auto; filter: drop-shadow(0 2px 5px rgba(0,0,0,.75)); }
+  .nudge .arrow { width: 96px; margin: 24px -20px -4px; transform: rotate(-90deg); }
+  @container (min-width: 700px) {
+    form#signupForm { margin-left: 0; overflow: visible; }
+    .nudge { --w: min(330px, 100cqw - 520px); position: absolute; left: calc(100% + 34px); bottom: calc(22px - var(--w) * .094); width: var(--w); margin: 0; display: block; }
+    .nudge img { width: 100%; }
+    .nudge .arrow { width: 71%; margin: 7% 0 0; transform: none; }
+  }
+
   /* Banner: Book Online sits right beside the date and venue (under them where it's narrow); More Shows is on its own. Same shape and size */
   .next-info { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 22px; min-width: 0; }
   .next-main .slant { box-sizing: border-box; min-width: 138px; text-align: center; white-space: nowrap; padding: 10px 22px 11px; font-size: 16px; clip-path: polygon(11px 0, 100% 0, calc(100% - 11px) 100%, 0 100%); }
@@ -822,7 +835,7 @@
       <form class="signup joins" id="signupForm" action="https://carelessmemories.us9.list-manage.com/subscribe/post?u=c28e7eb4137f0cd0a5280399c&amp;id=eb2f221e57&amp;f_id=0053c2e1f0" method="post" target="_blank">
         <h2>Join the mailing list</h2>
         <label>First name (optional) <input name="FNAME" autocomplete="given-name" maxlength="60"></label>
-        <label>Email <input name="EMAIL" type="email" autocomplete="email" required></label>
+        <label class="nudged"><span class="nudge" aria-hidden="true"><img src="images/signup-words.webp" alt="" width="720" height="429"><img class="arrow" src="images/signup-arrow.webp" alt="" width="510" height="163"></span>Email <input name="EMAIL" type="email" autocomplete="email" required></label>
         <div class="trap" aria-hidden="true"><input name="b_c28e7eb4137f0cd0a5280399c_eb2f221e57" tabindex="-1" autocomplete="off" value=""></div>
         <button class="btn big" type="submit">Sign Me Up</button>
         <p class="msg" id="signupMsg" role="status"></p>
