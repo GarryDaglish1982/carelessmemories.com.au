@@ -1206,6 +1206,12 @@
   }
   window.addEventListener("hashchange", show);
   document.querySelectorAll(".next-main .go, #moreShows").forEach(a => a.addEventListener("click", () => window.scrollTo(0, 0)));   // already on Tour: back to the top
+  // Logo: from any other page it goes Home (its link); already on Home it glides back to the top
+  document.querySelector(".logo-link").addEventListener("click", e => {
+    if ((location.hash.slice(1) || "home") !== "home" || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  });
   // Slim banner once the page is scrolled (computers only, see .slim in the styles)
   const slim = () => document.body.classList.toggle("slim", scrollY > 40);
   window.addEventListener("scroll", slim, { passive: true });
