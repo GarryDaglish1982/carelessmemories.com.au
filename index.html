@@ -661,9 +661,12 @@
   .nudge { display: flex; align-items: center; justify-content: center; gap: 14px; margin: 4px 0 6px; pointer-events: none; }
   .nudge img { display: block; width: 170px; height: auto; filter: drop-shadow(0 2px 5px rgba(0,0,0,.75)); }
   .nudge .arrow { width: 96px; margin: 24px -20px -4px; transform: rotate(-90deg); }
-  @container (min-width: 700px) {
+  @container (min-width: 520px) and (max-width: 699.9px) {   /* narrower windows: slimmer form, so the arrow still fits beside it */
+    form#signupForm { box-sizing: border-box; max-width: none; width: calc(100cqw - 200px); }
+  }
+  @container (min-width: 520px) {
     form#signupForm { margin-left: 0; overflow: visible; }
-    .nudge { --w: min(330px, 100cqw - 520px); position: absolute; left: calc(100% + 34px); bottom: calc(22px - var(--w) * .094); width: var(--w); margin: 0; display: block; }
+    .nudge { --w: clamp(180px, 100cqw - 520px, 330px); position: absolute; left: calc(100% + 34px); bottom: calc(22px - var(--w) * .094); width: var(--w); margin: 0; display: block; }
     .nudge img { width: 100%; }
     .nudge .arrow { width: 71%; margin: 7% 0 0; transform: none; }
   }
